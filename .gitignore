@@ -1,0 +1,21 @@
+# Simulation / tool artifacts
+*.vvp
+*.vcd
+*.log
+WORK_*/
+alib_*/
+reports_*/
+outputs_*/
+fc_outputs_*/
+genus_reports_*/
+genus_outputs_*/
+innovus_outputs_*/
+innovus_reports_*/
+tempus_reports_*/
+*_mw/
+*.enc
+*.enc.dat
+
+# OS/editor cruft
+.DS_Store
+*.swp
