@@ -1,0 +1,27 @@
+GATE INVx1_ASAP7_75t_R 0.04374 Y=!A;
+PIN * INV 1 999 1 0.1 1 0.1
+
+GATE BUFx2_ASAP7_75t_R 0.0729 Y=A;
+PIN * NONINV 1 999 1 0.1 1 0.1
+
+GATE AND2x2_ASAP7_75t_R 0.08748 Y=A*B;
+PIN * NONINV 1 999 1 0.1 1 0.1
+
+GATE NAND2x1_ASAP7_75t_R 0.08748 Y=!(A*B);
+PIN * INV 1 999 1 0.1 1 0.1
+
+GATE OR2x2_ASAP7_75t_R 0.08748 Y=A+B;
+PIN * NONINV 1 999 1 0.1 1 0.1
+
+GATE NOR2x1_ASAP7_75t_R 0.08748 Y=!(A+B);
+PIN * INV 1 999 1 0.1 1 0.1
+
+# AND-OR-INVERT: Y = !((A1*A2)+B), verified against the cell's `function`
+# attribute in asap7sc7p5t_AO_RVT_TT_nldm_211120.lib. Gives ABC a native
+# 3-input compound gate for mux/select-shaped logic instead of forcing every
+# such node through 2-input AND/OR/INV decomposition only.
+GATE AOI21x1_ASAP7_75t_R 0.11664 Y=!((A1*A2)+B);
+PIN * INV 1 999 1 0.1 1 0.1
+
+GATE TIELOx1_ASAP7_75t_R 0.01197 Y=CONST0;
+GATE TIEHIx1_ASAP7_75t_R 0.01197 Y=CONST1;

@@ -1,0 +1,117 @@
+OpenSTA 3.1.0 d1b2b3962c Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Warning 1212: asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13178, timing group from output port.
+Warning 1212: asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13211, timing group from output port.
+Warning 1212: asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13244, timing group from output port.
+Warning 1212: asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13277, timing group from output port.
+Warning 1212: asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13310, timing group from output port.
+Warning 1212: asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13343, timing group from output port.
+Warning 1212: asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13376, timing group from output port.
+Warning 1212: asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 14772, timing group from output port.
+Warning 1212: asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 14805, timing group from output port.
+Warning 1212: asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 14838, timing group from output port.
+
+=== report_checks (worst setup path) -- riscv_core_with_mem ===
+Startpoint: _691573_ (rising edge-triggered flip-flop clocked by CLK)
+Endpoint: _682037_ (recovery check against rising-edge clock CLK)
+Path Group: asynchronous
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock CLK (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ _691573_/CLK (DFFASRHQNx1_ASAP7_75t_R)
+4433.4819 4433.4819 ^ _691573_/QN (DFFASRHQNx1_ASAP7_75t_R)
+   0.0000 4433.4819 ^ _682037_/SETN (DFFASRHQNx1_ASAP7_75t_R)
+          4433.4819   data arrival time
+
+10000.0000 10000.0000   clock CLK (rise edge)
+   0.0000 10000.0000   clock network delay (ideal)
+-800.0000 9200.0000   clock uncertainty
+   0.0000 9200.0000   clock reconvergence pessimism
+          9200.0000 ^ _682037_/CLK (DFFASRHQNx1_ASAP7_75t_R)
+-1086.2668 8113.7329   library recovery time
+          8113.7329   data required time
+-------------------------------------------------------------
+          8113.7329   data required time
+          -4433.4819   data arrival time
+-------------------------------------------------------------
+          3680.2507   slack (MET)
+
+
+Startpoint: _673686_ (rising edge-triggered flip-flop clocked by CLK)
+Endpoint: _682215_ (rising edge-triggered flip-flop clocked by CLK)
+Path Group: CLK
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock CLK (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ _673686_/CLK (DFFHQNx1_ASAP7_75t_R)
+  64.2481   64.2481 v _673686_/QN (DFFHQNx1_ASAP7_75t_R)
+  15.8739   80.1220 ^ _383076_/Y (NOR2x1_ASAP7_75t_R)
+  27.4006  107.5226 ^ _383077_/Y (AND2x2_ASAP7_75t_R)
+  20.2971  127.8197 v _383079_/Y (NAND2x1_ASAP7_75t_R)
+  41.4873  169.3070 ^ _383262_/Y (AOI21x1_ASAP7_75t_R)
+  66.3366  235.6436 v _383264_/Y (NAND2x1_ASAP7_75t_R)
+ 110.5785  346.2222 ^ _383334_/Y (NAND2x1_ASAP7_75t_R)
+  42.6689  388.8910 ^ _383335_/Y (AND2x2_ASAP7_75t_R)
+  20.8587  409.7497 ^ _383336_/Y (AND2x2_ASAP7_75t_R)
+  53.7165  463.4662 v _383337_/Y (NAND2x1_ASAP7_75t_R)
+  42.5880  506.0542 v _383659_/Y (OR2x2_ASAP7_75t_R)
+  21.1990  527.2532 v _383697_/Y (AND2x2_ASAP7_75t_R)
+  29.0769  556.3301 ^ _383698_/Y (AOI21x1_ASAP7_75t_R)
+  26.0315  582.3616 v _383710_/Y (NOR2x1_ASAP7_75t_R)
+ 385.2201  967.5818 ^ _383712_/Y (NOR2x1_ASAP7_75t_R)
+  98.3095 1065.8912 ^ _383715_/Y (OR2x2_ASAP7_75t_R)
+  15.8237 1081.7150 v _383717_/Y (AOI21x1_ASAP7_75t_R)
+  28.3671 1110.0820 v _383720_/Y (OR2x2_ASAP7_75t_R)
+  13.0772 1123.1592 ^ _383788_/Y (AOI21x1_ASAP7_75t_R)
+  14.3815 1137.5408 v _383789_/Y (NAND2x1_ASAP7_75t_R)
+  16.3078 1153.8486 ^ _385710_/Y (NAND2x1_ASAP7_75t_R)
+   9.3884 1163.2369 v _385712_/Y (AOI21x1_ASAP7_75t_R)
+  25.6620 1188.8989 v _385714_/Y (AND2x2_ASAP7_75t_R)
+  27.1021 1216.0011 ^ _385715_/Y (NAND2x1_ASAP7_75t_R)
+  24.6845 1240.6855 v _385716_/Y (INVx1_ASAP7_75t_R)
+32901.2500 34141.9375 ^ _385830_/Y (NAND2x1_ASAP7_75t_R)
+17743.6406 51885.5781 v _391136_/Y (NOR2x1_ASAP7_75t_R)
+2303.2385 54188.8164 v _493062_/Y (AND2x2_ASAP7_75t_R)
+ 110.8731 54299.6914 ^ _493983_/Y (NAND2x1_ASAP7_75t_R)
+  97.6499 54397.3398 ^ _493988_/Y (AND2x2_ASAP7_75t_R)
+  12.5162 54409.8555 v _493989_/Y (AOI21x1_ASAP7_75t_R)
+   0.0000 54409.8555 v _682215_/D (DFFHQNx1_ASAP7_75t_R)
+          54409.8555   data arrival time
+
+10000.0000 10000.0000   clock CLK (rise edge)
+   0.0000 10000.0000   clock network delay (ideal)
+-800.0000 9200.0000   clock uncertainty
+   0.0000 9200.0000   clock reconvergence pessimism
+          9200.0000 ^ _682215_/CLK (DFFHQNx1_ASAP7_75t_R)
+ -68.2217 9131.7783   library setup time
+          9131.7783   data required time
+-------------------------------------------------------------
+          9131.7783   data required time
+          -54409.8555   data arrival time
+-------------------------------------------------------------
+          -45278.0781   slack (VIOLATED)
+
+
+
+=== report_power -- riscv_core_with_mem ===
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           7.998398e-03 1.019336e-04 1.400839e-05 8.114339e-03   8.8%
+Combinational        8.056793e-02 3.483848e-03 2.950981e-05 8.408129e-02  91.1%
+Clock                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                8.868682e-02 3.585432e-03 4.350222e-05 9.231576e-02 100.0%
+                            96.1%         3.9%         0.0%

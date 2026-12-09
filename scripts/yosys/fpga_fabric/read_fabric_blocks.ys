@@ -1,0 +1,187 @@
+# =============================================================================
+# read_fabric_blocks.ys
+# Design : OpenFPGA/VTR-generated eFPGA fabric building blocks (tiles +
+#          routing switch/connection boxes), from working_cores/FPGA/
+#
+# WHAT THIS READS: every fabric-specific RTL file EXCEPT fpga_top.v --
+#   working_cores/FPGA/verilog/{dff,gpio,adder,dpram18k,mult_25x18}.v
+#     (primitive cell library -- generic, reused across any fabric)
+#   working_cores/FPGA/SRC/sub_module/*.v   (9 of 10 files -- see exclusion note)
+#   working_cores/FPGA/SRC/lb/*.v           (21 files: the 6 grid_* tile
+#     wrappers + their internal logical_tile_* mode/submode hierarchy)
+#   working_cores/FPGA/SRC/routing/*.v      (50 files: every distinct
+#     sb_*/cbx_*/cby_* switch-box and connection-box type used anywhere
+#     in this fabric)
+#
+# WHY fpga_top.v IS DELIBERATELY EXCLUDED:
+#   fpga_top.v is a single 504MB flat netlist that only INSTANTIATES the
+#   modules read here (it defines no new logic of its own) ~148,547 times
+#   across 59 distinct types, once per tile/switchbox/connbox location in
+#   the fabric. Reading it was measured (via a memory-watchdog-guarded run)
+#   to climb past 26GB RSS and still be growing after 5 minutes, still
+#   stuck in the SLANG frontend -- confirmed not viable on this 30GB
+#   machine (see reports/fpga_fabric/FPGA_FABRIC_METHODOLOGY.md for the
+#   full writeup). We don't need it for per-unit synthesis anyway: the
+#   per-type instance counts it encodes were already extracted with plain
+#   `grep -cw` against fpga_top.v (cheap text search, no parsing) and are
+#   recorded in reports/fpga_fabric/instance_counts.csv. This script reads
+#   only the small building-block files (~7MB total) so each of the 59
+#   module types can be synthesized standalone via `hierarchy -top <name>`
+#   in scripts/yosys/fpga_fabric/synth_unit_body.ys, and the fabric-level
+#   total is reconstructed as Sigma(area_per_type x instance_count_per_type).
+#
+# WHY PLAIN read_verilog (LEGACY FRONTEND) FOR EVERYTHING, NOT read_slang:
+#   Confirmed by grepping the entire building-block set for always_ff /
+#   always_comb / interface / typedef: there is NO real SystemVerilog
+#   syntax anywhere in these 80 files (one apparent hit, the word
+#   "interface" inside a gpio.v comment, was a false positive). So unlike
+#   the CV32E40P core flow (which genuinely needs read_slang for its
+#   `module foo import pkg::*;` headers), this fabric needs nothing beyond
+#   what Yosys's classic Verilog-2005 frontend has supported for years.
+#
+#   read_slang was tried first and hit two real, reproducible frontend
+#   gaps (not RTL bugs -- both patterns are fully synthesizable and Yosys's
+#   classic frontend handles both correctly):
+#     1. dff.v's DFFSR/DFFSRQ/SDFFSR/SDFFSRQ use one always block sensitive
+#        to TWO async edges (posedge CK or posedge RST or posedge SET) --
+#        yosys-slang's AST-to-RTLIL translator errors with "multiple
+#        asynchronous loads unsupported". read_verilog correctly produces
+#        a real $dffsr cell for this (confirmed: 8 $dffsr cells appear in
+#        grid_clb's stat output, exactly matching its DFFSRQ instances).
+#     2. gpio.v's GPIO/GPIN/GPOUT/EMBEDDED_IO* family use `inout` ports
+#        (the physical bidirectional pad signal). These elaborate fine as
+#        a yosys-slang top-level module in isolation, but yosys-slang
+#        errors ("direction 'InOut' on inlined port connection
+#        unsupported") whenever such a module -- or any module that passes
+#        an inout port through to a submodule, which includes
+#        logical_tile_io_mode_io_.v and logical_tile_io_mode_physical__iopad.v,
+#        not just gpio.v itself -- is instantiated one level up. Confirmed
+#        instantiation-context-specific (works standalone, fails nested);
+#        read_verilog has supported inout port binding for decades and
+#        resolves the entire grid_io_top chain with no changes (confirmed:
+#        grid_io_top elaborates cleanly through
+#        logical_tile_io_mode_io_ -> logical_tile_io_mode_physical__iopad
+#        -> GPIO -> GPIO_DFFR_mem -> DFFR).
+#   Net effect: read_slang and the yosys-slang plugin are not used anywhere
+#   in this fabric's flow. Plain read_verilog handles the complete
+#   building-block set correctly in one pass.
+#
+#   NOTE: working_cores/FPGA/SRC/sub_module/user_defined_templates.v is
+#   deliberately EXCLUDED (there are 10 files in sub_module/, only 9 read
+#   here) -- it redefines DFFSRQ/DFFR/GPIO/ADDF/dpram_1024x18/mult_25x18,
+#   which collide with the real definitions in verilog/. The original
+#   tool-generated fabric_netlists.v never included it either; it's a
+#   reference/example template file, not part of the actual fabric. This
+#   is a file-selection choice (matching the original tool-generated
+#   filelist), not an edit to any OpenFPGA-provided file.
+#
+#   NO OpenFPGA-provided .v FILE IS MODIFIED ANYWHERE IN THIS FLOW.
+#   Two constructs initially looked like they might need RTL changes --
+#   SRC/sub_module/inv_buf_passgate.v's `(in === 1'bz) ? $random : ~in`
+#   ternaries (INVTX1/buf4/tap_buf4) and verilog/gpio.v's GPIN_PDL
+#   `Y = #0.1 A`-style inline delay controls -- but both were confirmed to
+#   parse and elaborate cleanly, with no errors, under legacy read_verilog
+#   (tested in isolation before concluding this); the read_slang errors
+#   they originally triggered were specific to that frontend, not a
+#   synthesizability problem with the RTL itself. Both files are used
+#   completely as provided by OpenFPGA. See
+#   reports/fpga_fabric/FPGA_FABRIC_METHODOLOGY.md for the full trail.
+# =============================================================================
+
+log ==> Reading ASAP7 RVT TT liberty files
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+
+log ==> Reading all fabric building-block RTL via legacy read_verilog (fpga_top.v excluded -- see header)
+read_verilog \
+    working_cores/FPGA/verilog/dff.v \
+    working_cores/FPGA/verilog/gpio.v \
+    working_cores/FPGA/verilog/adder.v \
+    working_cores/FPGA/verilog/dpram18k.v \
+    working_cores/FPGA/verilog/mult_25x18.v \
+    working_cores/FPGA/SRC/lb/grid_clb.v \
+    working_cores/FPGA/SRC/lb/grid_io_bottom.v \
+    working_cores/FPGA/SRC/lb/grid_io_left.v \
+    working_cores/FPGA/SRC/lb/grid_io_right.v \
+    working_cores/FPGA/SRC/lb/grid_io_top.v \
+    working_cores/FPGA/SRC/lb/grid_memory.v \
+    working_cores/FPGA/SRC/lb/grid_mult_36.v \
+    working_cores/FPGA/SRC/lb/logical_tile_clb_mode_clb_.v \
+    working_cores/FPGA/SRC/lb/logical_tile_clb_mode_default__fle.v \
+    working_cores/FPGA/SRC/lb/logical_tile_clb_mode_default__fle_mode_physical__fabric.v \
+    working_cores/FPGA/SRC/lb/logical_tile_clb_mode_default__fle_mode_physical__fabric_mode_default__adder.v \
+    working_cores/FPGA/SRC/lb/logical_tile_clb_mode_default__fle_mode_physical__fabric_mode_default__ff.v \
+    working_cores/FPGA/SRC/lb/logical_tile_clb_mode_default__fle_mode_physical__fabric_mode_default__frac_logic.v \
+    working_cores/FPGA/SRC/lb/logical_tile_clb_mode_default__fle_mode_physical__fabric_mode_default__frac_logic_mode_default__frac_lut6.v \
+    working_cores/FPGA/SRC/lb/logical_tile_io_mode_io_.v \
+    working_cores/FPGA/SRC/lb/logical_tile_io_mode_physical__iopad.v \
+    working_cores/FPGA/SRC/lb/logical_tile_memory_mode_mem_1024x18_dp__mem_1024x18_dp.v \
+    working_cores/FPGA/SRC/lb/logical_tile_memory_mode_memory_.v \
+    working_cores/FPGA/SRC/lb/logical_tile_mult_36_mode_mult_25x18__mult_25x18_slice.v \
+    working_cores/FPGA/SRC/lb/logical_tile_mult_36_mode_mult_25x18__mult_25x18_slice_mode_default__mult_25x18.v \
+    working_cores/FPGA/SRC/lb/logical_tile_mult_36_mode_mult_36_.v \
+    working_cores/FPGA/SRC/routing/cbx_1__0_.v \
+    working_cores/FPGA/SRC/routing/cbx_1__160_.v \
+    working_cores/FPGA/SRC/routing/cbx_1__1_.v \
+    working_cores/FPGA/SRC/routing/cbx_5__0_.v \
+    working_cores/FPGA/SRC/routing/cbx_5__5_.v \
+    working_cores/FPGA/SRC/routing/cbx_6__0_.v \
+    working_cores/FPGA/SRC/routing/cbx_6__5_.v \
+    working_cores/FPGA/SRC/routing/cby_0__1_.v \
+    working_cores/FPGA/SRC/routing/cby_14__1_.v \
+    working_cores/FPGA/SRC/routing/cby_15__1_.v \
+    working_cores/FPGA/SRC/routing/cby_1__1_.v \
+    working_cores/FPGA/SRC/routing/cby_250__1_.v \
+    working_cores/FPGA/SRC/routing/cby_250__2_.v \
+    working_cores/FPGA/SRC/routing/cby_4__2_.v \
+    working_cores/FPGA/SRC/routing/cby_5__1_.v \
+    working_cores/FPGA/SRC/routing/cby_5__2_.v \
+    working_cores/FPGA/SRC/routing/cby_6__1_.v \
+    working_cores/FPGA/SRC/routing/cby_6__2_.v \
+    working_cores/FPGA/SRC/routing/sb_0__0_.v \
+    working_cores/FPGA/SRC/routing/sb_0__160_.v \
+    working_cores/FPGA/SRC/routing/sb_0__1_.v \
+    working_cores/FPGA/SRC/routing/sb_14__0_.v \
+    working_cores/FPGA/SRC/routing/sb_14__1_.v \
+    working_cores/FPGA/SRC/routing/sb_14__5_.v \
+    working_cores/FPGA/SRC/routing/sb_15__0_.v \
+    working_cores/FPGA/SRC/routing/sb_15__1_.v \
+    working_cores/FPGA/SRC/routing/sb_15__5_.v \
+    working_cores/FPGA/SRC/routing/sb_1__0_.v \
+    working_cores/FPGA/SRC/routing/sb_1__160_.v \
+    working_cores/FPGA/SRC/routing/sb_1__1_.v \
+    working_cores/FPGA/SRC/routing/sb_250__0_.v \
+    working_cores/FPGA/SRC/routing/sb_250__160_.v \
+    working_cores/FPGA/SRC/routing/sb_250__1_.v \
+    working_cores/FPGA/SRC/routing/sb_250__2_.v \
+    working_cores/FPGA/SRC/routing/sb_250__5_.v \
+    working_cores/FPGA/SRC/routing/sb_4__0_.v \
+    working_cores/FPGA/SRC/routing/sb_4__1_.v \
+    working_cores/FPGA/SRC/routing/sb_4__5_.v \
+    working_cores/FPGA/SRC/routing/sb_5__0_.v \
+    working_cores/FPGA/SRC/routing/sb_5__160_.v \
+    working_cores/FPGA/SRC/routing/sb_5__1_.v \
+    working_cores/FPGA/SRC/routing/sb_5__2_.v \
+    working_cores/FPGA/SRC/routing/sb_5__5_.v \
+    working_cores/FPGA/SRC/routing/sb_6__0_.v \
+    working_cores/FPGA/SRC/routing/sb_6__1_.v \
+    working_cores/FPGA/SRC/routing/sb_6__2_.v \
+    working_cores/FPGA/SRC/routing/sb_6__5_.v \
+    working_cores/FPGA/SRC/routing/sb_76__0_.v \
+    working_cores/FPGA/SRC/routing/sb_76__1_.v \
+    working_cores/FPGA/SRC/routing/sb_76__5_.v \
+    working_cores/FPGA/SRC/sub_module/arch_encoder.v \
+    working_cores/FPGA/SRC/sub_module/inv_buf_passgate.v \
+    working_cores/FPGA/SRC/sub_module/local_encoder.v \
+    working_cores/FPGA/SRC/sub_module/luts.v \
+    working_cores/FPGA/SRC/sub_module/memories.v \
+    working_cores/FPGA/SRC/sub_module/mux_primitives.v \
+    working_cores/FPGA/SRC/sub_module/muxes.v \
+    working_cores/FPGA/SRC/sub_module/shift_register_banks.v \
+    working_cores/FPGA/SRC/sub_module/wires.v
+
+log ==> Lowering AST processes to RTLIL (read_verilog produces raw AST processes, unlike read_slang)
+proc

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OpenSTA — Unconstrained Combinational Delay</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    max-width: 960px;
+    margin: 40px auto;
+    padding: 0 20px;
+    line-height: 1.5;
+    color: #1a1a1a;
+  }
+  h1 { font-size: 1.5em; border-bottom: 2px solid #333; padding-bottom: 8px; }
+  h2 { font-size: 1.15em; margin-top: 1.8em; border-bottom: 1px solid #ccc; padding-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.9em; }
+  th, td { border: 1px solid #bbb; padding: 5px 9px; text-align: right; }
+  th { background: #f0f0f0; }
+  td:first-child, th:first-child { text-align: left; }
+  code { background: #f2f2f2; padding: 1px 5px; border-radius: 3px; font-size: 0.92em; }
+  .metric-table td:nth-child(2), .metric-table th:nth-child(2) { font-weight: 600; }
+  .zero { color: #666; }
+  .flag { color: #a15c00; }
+  tbody tr:nth-child(even) { background: #fafafa; }
+  .small { color: #555; font-size: 0.85em; }
+</style>
+</head>
+<body>
+
+<h1>OpenSTA — Unconstrained Combinational Delay</h1>
+<p class="small">Same 59 hierarchical netlists, no clock/SDC applied at all — <code>report_checks -path_delay max -unconstrained</code>. Reports the real internal worst-case delay OpenSTA finds, with no artificial clock period or input/output delay padding.</p>
+
+<h2>Only 3 of 59 types give a real signal-path delay</h2>
+<table>
+<tr><th>Module</th><th>Delay</th><th>Path</th></tr>
+<tr><td>grid_memory</td><td>11,926.39 ps (11.93 ns)</td><td>input port → register (address decode)</td></tr>
+<tr><td>grid_mult_36</td><td>1,456.44 ps (1.46 ns)</td><td>input port → output port (multiplier combinational)</td></tr>
+<tr><td>grid_clb</td><td>493.28 ps (0.49 ns)</td><td>register → internal logic pin (adder chain)</td></tr>
+</table>
+
+<h2>Why the other 56 types don't give a usable number</h2>
+<p>All <code>sb_*</code>/<code>cbx_*</code>/<code>cby_*</code> switch and connection boxes (48 types) plus <code>grid_io_top/bottom/left/right</code> report the exact same delay, <b>60.6366 ps</b>, regardless of box size or topology. That's not a coincidence — it's the same single register-to-register hop inside the SRAM config-shift chain every time (confirmed: startpoint/endpoint are both <code>DFFR</code> config-chain flip-flops one hop apart), not a real signal path through the routing mux logic.</p>
+<p>Root cause: these blocks' actual data-routing muxes are built from pass-gate/<code>TGATE</code> primitives, which have no timing arcs in the ASAP7 liberty files used here — OpenSTA has nothing to compute a delay from for the real signal path, so the only timing arcs it can find at all are in the config-chain flip-flops. Same class of gap as the GPIO tri-state finding already documented (<code>FPGA_FABRIC_METHODOLOGY.md</code> §5) — a liberty/PDK modeling gap, not a bug in this flow.</p>
+<p><code>GPIO</code>, <code>cbx_6__5_</code>, <code>cby_5__2_</code>, <code>direct_interc</code>: 0 / no path, consistent with their 0-cell result in every other report.</p>
+
+<h2>Full 59-type table</h2>
+<table>
+<thead><tr><th>Module</th><th>Instances</th><th>Delay (ps)</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>grid_memory</td><td>896</td><td>11,926.3867</td><td>real (port→register)</td></tr>
+<tr><td>grid_mult_36</td><td>770</td><td>1,456.4387</td><td>real (port→port)</td></tr>
+<tr><td>grid_clb</td><td>31,685</td><td>493.2787</td><td>real (register→internal pin)</td></tr>
+<tr><td>cbx_1__1_</td><td>31,487</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>cby_1__1_</td><td>24,997</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_1__1_</td><td>24,010</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>cby_4__2_</td><td>6,017</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>cby_6__2_</td><td>5,888</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_4__1_</td><td>5,344</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_6__2_</td><td>4,416</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>cbx_5__5_</td><td>868</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_4__5_</td><td>806</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_14__1_</td><td>800</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>cby_14__1_</td><td>800</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_14__5_</td><td>775</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>cbx_6__5_</td><td>744</td><td class="zero">0.0</td><td>no path (0 cells)</td></tr>
+<tr><td>cby_6__1_</td><td>737</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_6__1_</td><td>672</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_15__1_</td><td>672</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>cby_15__1_</td><td>672</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_6__5_</td><td>651</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_15__5_</td><td>651</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>cby_5__2_</td><td>640</td><td class="zero">0.0</td><td>no path (0 cells)</td></tr>
+<tr><td>sb_5__2_</td><td>480</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>grid_io_top</td><td>250</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>grid_io_bottom</td><td>250</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>cbx_1__160_</td><td>250</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_1__160_</td><td>198</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>cbx_1__0_</td><td>198</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>direct_interc</td><td>197</td><td class="zero">0.0</td><td>no path (0 cells)</td></tr>
+<tr><td>grid_io_right</td><td>160</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>grid_io_left</td><td>160</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>cby_0__1_</td><td>160</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_0__1_</td><td>159</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_1__0_</td><td>151</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>cby_250__2_</td><td>128</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_5__1_</td><td>96</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_250__2_</td><td>96</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>cby_5__1_</td><td>96</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_5__5_</td><td>93</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_76__1_</td><td>64</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_76__5_</td><td>62</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_5__160_</td><td>51</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_250__1_</td><td>32</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>cby_250__1_</td><td>32</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_250__5_</td><td>31</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>cbx_5__0_</td><td>28</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_4__0_</td><td>26</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_14__0_</td><td>25</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>cbx_6__0_</td><td>24</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_6__0_</td><td>21</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_15__0_</td><td>21</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_5__0_</td><td>3</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_76__0_</td><td>2</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_250__160_</td><td>1</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_250__0_</td><td>1</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_0__160_</td><td>1</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>sb_0__0_</td><td>1</td><td>60.6366</td><td class="flag">config-chain artifact</td></tr>
+<tr><td>GPIO</td><td>1</td><td class="zero">0.0</td><td>no path (0 cells)</td></tr>
+</tbody>
+</table>
+
+<h2>Method</h2>
+<p><code>scripts/opensta/sta_fabric_unconstrained.tcl</code> (read liberty + netlist + link_design + <code>report_checks -path_delay max -unconstrained</code>, no clock/SDC at all), driven by <code>scripts/opensta/run_all_units_unconstrained.sh</code> over all 59 types. Raw logs: <code>reports/fpga_fabric/sta_unconstrained/*.log</code>. Summary: <code>reports/fpga_fabric/fabric_unconstrained_delay_summary.csv</code>.</p>
+
+</body>
+</html>

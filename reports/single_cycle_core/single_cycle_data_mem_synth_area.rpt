@@ -1,0 +1,23 @@
+
+37. Printing statistics.
+
+=== data_mem ===
+
+   Number of wires:             676040
+   Number of wire bits:         676105
+   Number of public wires:          38
+   Number of public wire bits:     103
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:             676034
+     AND2x2_ASAP7_75t_R          41561
+     AOI21x1_ASAP7_75t_R        215329
+     DFFHQNx1_ASAP7_75t_R       131072
+     INVx1_ASAP7_75t_R           65546
+     NAND2x1_ASAP7_75t_R         16405
+     NOR2x1_ASAP7_75t_R         206096
+     OR2x2_ASAP7_75t_R              25
+
+   Chip area for module '\data_mem': 89305.882560
+

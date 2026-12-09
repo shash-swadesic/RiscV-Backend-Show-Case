@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OpenSTA — Fabric Timing &amp; Leakage</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    max-width: 960px;
+    margin: 40px auto;
+    padding: 0 20px;
+    line-height: 1.5;
+    color: #1a1a1a;
+  }
+  h1 { font-size: 1.5em; border-bottom: 2px solid #333; padding-bottom: 8px; }
+  h2 { font-size: 1.15em; margin-top: 1.8em; border-bottom: 1px solid #ccc; padding-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.9em; }
+  th, td { border: 1px solid #bbb; padding: 5px 9px; text-align: right; }
+  th { background: #f0f0f0; }
+  td:first-child, th:first-child { text-align: left; }
+  code { background: #f2f2f2; padding: 1px 5px; border-radius: 3px; font-size: 0.92em; }
+  .metric-table td:nth-child(2), .metric-table th:nth-child(2) { font-weight: 600; }
+  .viol { color: #b00020; font-weight: 600; }
+  .zero { color: #666; }
+  tbody tr:nth-child(even) { background: #fafafa; }
+  .small { color: #555; font-size: 0.85em; }
+</style>
+</head>
+<body>
+
+<h1>OpenSTA — Fabric Timing &amp; Leakage Power</h1>
+<p class="small">All 59 fabric unit types, hierarchical netlists (<code>netlist/fpga_fabric/hierarchical/</code>). Clock: 100MHz. Input/output delay: 60MHz-period-derived (16.6667ns).</p>
+
+<h2>Summary</h2>
+<table class="metric-table">
+<tr><th>Metric</th><th>Value</th></tr>
+<tr><td>Fabric-wide total leakage power</td><td>26.880018 mW (26,880.018 µW)</td></tr>
+<tr><td>Types with a real data <code>clk</code> port</td><td>2 of 59 (grid_clb, grid_memory)</td></tr>
+<tr><td>Timing result, both clocked types</td><td class="viol">VIOLATED @ 100MHz</td></tr>
+<tr><td>Types with leakage = 0</td><td>4 (GPIO, cbx_6__5_, cby_5__2_, direct_interc — same 4 with 0 cells in the area report)</td></tr>
+</table>
+
+<h2>Timing — grid_clb and grid_memory (the only 2 types with a data clk)</h2>
+<table>
+<tr><th>Module</th><th>Clock</th><th>Worst setup slack</th><th>Result</th></tr>
+<tr><td>grid_clb</td><td>100MHz</td><td>-24.502 ns</td><td class="viol">VIOLATED</td></tr>
+<tr><td>grid_memory</td><td>100MHz</td><td>-19.383 ns</td><td class="viol">VIOLATED</td></tr>
+</table>
+<p class="small">All other 57 types are pure combinational routing muxes or have only a <code>prog_clk</code> config-chain clock (no data-path clock) — <code>report_checks</code> not applicable, marked N/A in the full table below.</p>
+
+<h2>Leakage power — full 59-type breakdown, sorted by fabric contribution</h2>
+<table>
+<thead><tr><th>Module</th><th>Instances</th><th>Leakage/instance (W)</th><th>Fabric contribution (W)</th></tr></thead>
+<tbody>
+<tr><td>grid_memory</td><td>896</td><td>1.166499e-05</td><td>1.045183e-02</td></tr>
+<tr><td>grid_clb</td><td>31,685</td><td>1.815033e-07</td><td>5.750932e-03</td></tr>
+<tr><td>sb_1__1_</td><td>24,010</td><td>2.078293e-07</td><td>4.989981e-03</td></tr>
+<tr><td>cbx_1__1_</td><td>31,487</td><td>4.289528e-08</td><td>1.350644e-03</td></tr>
+<tr><td>cby_1__1_</td><td>24,997</td><td>4.639787e-08</td><td>1.159808e-03</td></tr>
+<tr><td>sb_4__1_</td><td>5,344</td><td>1.344636e-07</td><td>7.185735e-04</td></tr>
+<tr><td>sb_6__2_</td><td>4,416</td><td>1.300769e-07</td><td>5.744196e-04</td></tr>
+<tr><td>cby_4__2_</td><td>6,017</td><td>4.289528e-08</td><td>2.581009e-04</td></tr>
+<tr><td>grid_mult_36</td><td>770</td><td>2.836949e-07</td><td>2.184451e-04</td></tr>
+<tr><td>sb_4__5_</td><td>806</td><td>2.083409e-07</td><td>1.679228e-04</td></tr>
+<tr><td>sb_14__5_</td><td>775</td><td>2.084432e-07</td><td>1.615435e-04</td></tr>
+<tr><td>sb_15__5_</td><td>651</td><td>2.113932e-07</td><td>1.376170e-04</td></tr>
+<tr><td>sb_6__5_</td><td>651</td><td>2.087502e-07</td><td>1.358964e-04</td></tr>
+<tr><td>sb_14__1_</td><td>800</td><td>1.357339e-07</td><td>1.085871e-04</td></tr>
+<tr><td>sb_15__1_</td><td>672</td><td>1.461861e-07</td><td>9.823706e-05</td></tr>
+<tr><td>sb_6__1_</td><td>672</td><td>1.429889e-07</td><td>9.608854e-05</td></tr>
+<tr><td>cby_15__1_</td><td>672</td><td>1.059412e-07</td><td>7.119249e-05</td></tr>
+<tr><td>cby_6__1_</td><td>737</td><td>9.193122e-08</td><td>6.775331e-05</td></tr>
+<tr><td>cbx_5__5_</td><td>868</td><td>7.091596e-08</td><td>6.155505e-05</td></tr>
+<tr><td>cby_14__1_</td><td>800</td><td>7.441856e-08</td><td>5.953485e-05</td></tr>
+<tr><td>sb_1__160_</td><td>198</td><td>1.387260e-07</td><td>2.746775e-05</td></tr>
+<tr><td>sb_1__0_</td><td>151</td><td>1.478535e-07</td><td>2.232588e-05</td></tr>
+<tr><td>sb_0__1_</td><td>159</td><td>1.377417e-07</td><td>2.190093e-05</td></tr>
+<tr><td>cby_6__2_</td><td>5,888</td><td>3.708157e-09</td><td>2.183363e-05</td></tr>
+<tr><td>sb_5__5_</td><td>93</td><td>2.184650e-07</td><td>2.031724e-05</td></tr>
+<tr><td>cbx_1__0_</td><td>198</td><td>7.091599e-08</td><td>1.404137e-05</td></tr>
+<tr><td>sb_5__2_</td><td>480</td><td>2.871970e-08</td><td>1.378546e-05</td></tr>
+<tr><td>sb_76__5_</td><td>62</td><td>2.092618e-07</td><td>1.297423e-05</td></tr>
+<tr><td>cby_5__1_</td><td>96</td><td>1.339615e-07</td><td>1.286030e-05</td></tr>
+<tr><td>cbx_1__160_</td><td>250</td><td>2.888491e-08</td><td>7.221228e-06</td></tr>
+<tr><td>sb_250__2_</td><td>96</td><td>7.340680e-08</td><td>7.047053e-06</td></tr>
+<tr><td>sb_5__160_</td><td>51</td><td>1.377028e-07</td><td>7.022843e-06</td></tr>
+<tr><td>sb_5__1_</td><td>96</td><td>5.556923e-08</td><td>5.334646e-06</td></tr>
+<tr><td>cby_0__1_</td><td>160</td><td>3.238750e-08</td><td>5.182000e-06</td></tr>
+<tr><td>sb_15__0_</td><td>21</td><td>2.351743e-07</td><td>4.938660e-06</td></tr>
+<tr><td>sb_6__0_</td><td>21</td><td>2.304511e-07</td><td>4.839473e-06</td></tr>
+<tr><td>sb_250__5_</td><td>31</td><td>1.476013e-07</td><td>4.575640e-06</td></tr>
+<tr><td>sb_4__0_</td><td>26</td><td>1.518093e-07</td><td>3.947042e-06</td></tr>
+<tr><td>sb_14__0_</td><td>25</td><td>1.551123e-07</td><td>3.877808e-06</td></tr>
+<tr><td>cby_250__1_</td><td>32</td><td>1.164488e-07</td><td>3.726362e-06</td></tr>
+<tr><td>cby_250__2_</td><td>128</td><td>2.888491e-08</td><td>3.697268e-06</td></tr>
+<tr><td>sb_76__1_</td><td>64</td><td>5.239353e-08</td><td>3.353186e-06</td></tr>
+<tr><td>cbx_5__0_</td><td>28</td><td>9.893622e-08</td><td>2.770214e-06</td></tr>
+<tr><td>sb_250__1_</td><td>32</td><td>7.684694e-08</td><td>2.459102e-06</td></tr>
+<tr><td>sb_5__0_</td><td>3</td><td>2.404091e-07</td><td>7.212273e-07</td></tr>
+<tr><td>cbx_6__0_</td><td>24</td><td>2.888491e-08</td><td>6.932378e-07</td></tr>
+<tr><td>sb_76__0_</td><td>2</td><td>2.344069e-07</td><td>4.688138e-07</td></tr>
+<tr><td>grid_io_top</td><td>250</td><td>1.859061e-09</td><td>4.647653e-07</td></tr>
+<tr><td>grid_io_bottom</td><td>250</td><td>1.859061e-09</td><td>4.647653e-07</td></tr>
+<tr><td>grid_io_right</td><td>160</td><td>1.859061e-09</td><td>2.974498e-07</td></tr>
+<tr><td>grid_io_left</td><td>160</td><td>1.859061e-09</td><td>2.974498e-07</td></tr>
+<tr><td>sb_250__0_</td><td>1</td><td>1.788931e-07</td><td>1.788931e-07</td></tr>
+<tr><td>sb_0__0_</td><td>1</td><td>9.705052e-08</td><td>9.705052e-08</td></tr>
+<tr><td>sb_0__160_</td><td>1</td><td>8.590844e-08</td><td>8.590844e-08</td></tr>
+<tr><td>sb_250__160_</td><td>1</td><td>8.590833e-08</td><td>8.590833e-08</td></tr>
+<tr><td>cbx_6__5_</td><td>744</td><td class="zero">0</td><td class="zero">0</td></tr>
+<tr><td>cby_5__2_</td><td>640</td><td class="zero">0</td><td class="zero">0</td></tr>
+<tr><td>direct_interc</td><td>197</td><td class="zero">0</td><td class="zero">0</td></tr>
+<tr><td>GPIO</td><td>1</td><td class="zero">0</td><td class="zero">0</td></tr>
+</tbody>
+<tfoot>
+<tr><td><b>Total</b></td><td><b>148,547</b></td><td></td><td><b>2.688002e-02 (26.880 mW)</b></td></tr>
+</tfoot>
+</table>
+
+<h2>Method</h2>
+<p><code>tools/OpenSTA/build/sta</code>, same 5 ASAP7 RVT/TT liberty files as the Yosys flow, one run per module type (<code>scripts/opensta/sta_fabric_unit.tcl</code>, driven by <code>scripts/opensta/run_all_units_sta.sh</code>). Per module: read liberty, link the hierarchical netlist, and if a <code>clk</code> port exists — create_clock 100MHz, set_input_delay/set_output_delay at the 60MHz-period value (16,666.7 ps), false-path any reset ports, then <code>report_checks -path_delay max</code>. <code>report_power</code> always runs regardless of clock presence — leakage is a static, clock-independent property of the placed cells. Fabric totals = Σ(value per instance × instance count), same reconstruction method as the area reports.</p>
+<p class="small">Power figures (Internal/Switching/Total, not shown per-row above) are vectorless estimates (no VCD/SAIF activity file) — same caveat as <code>reports/OPENSTA_ANALYSIS.md</code> for the 3 RV32I cores. Leakage has no such caveat.</p>
+
+</body>
+</html>

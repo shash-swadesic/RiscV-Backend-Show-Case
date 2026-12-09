@@ -1,0 +1,24 @@
+
+122. Printing statistics.
+
+=== grid_mult_36 ===
+
+   Number of wires:               3761
+   Number of wire bits:           3761
+   Number of public wires:          91
+   Number of public wire bits:      91
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3715
+     AND2x2_ASAP7_75t_R           1353
+     AOI21x1_ASAP7_75t_R            39
+     DFFASRHQNx1_ASAP7_75t_R         2
+     INVx1_ASAP7_75t_R             162
+     NAND2x1_ASAP7_75t_R          1122
+     NOR2x1_ASAP7_75t_R            375
+     OR2x2_ASAP7_75t_R             660
+     TIEHIx1_ASAP7_75t_R             2
+
+   Chip area for module '\grid_mult_36': 319.535280
+

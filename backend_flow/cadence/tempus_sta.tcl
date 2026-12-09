@@ -1,10 +1,10 @@
 # =============================================================
 # tempus_sta.tcl - Cadence Tempus signoff STA (post-route)
-# Usage: tempus -files tempus_sta.tcl -init "set CORE single_cycle"
+# Usage: tempus -files tempus_sta.tcl -init "set CORE single_cycle_core"
 # =============================================================
 
-if {![info exists CORE]} { set CORE "single_cycle" }
-source ../config/config_${CORE}.tcl
+if {![info exists CORE]} { set CORE "single_cycle_core" }
+source ../${CORE}/config.tcl
 
 set PDK_DIR    "../../asap7_pdk"
 set NETLIST    "../cadence/innovus_outputs_${CORE}/${DESIGN_NAME}_final_netlist.v"

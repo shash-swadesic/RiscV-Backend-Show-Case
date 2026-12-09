@@ -24,7 +24,7 @@ set_input_delay  $io_delay -clock $CLK_NAME [remove_from_collection [all_inputs]
 set_output_delay $io_delay -clock $CLK_NAME [all_outputs]
 
 # Input/output transition and drive/load assumptions
-set_driving_cell -lib_cell BUFx2_ASAP7_75t_R -library asap7sc7p5t_INVBUF_RVT_TT \
+set_driving_cell -lib_cell BUFx2_ASAP7_75t_R \
     [remove_from_collection [all_inputs] [get_ports $CLK_NAME]]
 set_load 5.0 [all_outputs]
 

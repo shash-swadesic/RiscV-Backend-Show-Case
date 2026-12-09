@@ -1,0 +1,30 @@
+
+38. Printing statistics.
+
+=== core_mem_top ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+  1687305        - wires
+  1687305        - wire bits
+      192        - public wires
+      192        - public wire bits
+        6        - ports
+        6        - port bits
+  1687302 2.19E+05 cells
+   399970  3.5E+04   AND2x2_ASAP7_75t_R
+   781256  91125.7   AOI21x1_ASAP7_75t_R
+     2348   890.08   DFFASRHQNx1_ASAP7_75t_R
+   262512 7.65E+04   DFFHQNx1_ASAP7_75t_R
+        1    0.262   ICGx1_ASAP7_75t_R
+   123681 5.41E+03   INVx1_ASAP7_75t_R
+    95261 8.33E+03   NAND2x1_ASAP7_75t_R
+     5208  455.596   NOR2x1_ASAP7_75t_R
+    14715 1.29E+03   OR2x2_ASAP7_75t_R
+     2349  102.745   TIEHIx1_ASAP7_75t_R
+        1    0.044   TIELOx1_ASAP7_75t_R
+
+   Chip area for module '\core_mem_top': 219142.809178
+     of which used for sequential elements: 77438.579040 (35.34%)
+

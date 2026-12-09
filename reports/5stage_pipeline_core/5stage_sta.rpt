@@ -1,0 +1,80 @@
+OpenSTA 3.1.0 d1b2b3962c Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Warning 1212: asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13178, timing group from output port.
+Warning 1212: asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13211, timing group from output port.
+Warning 1212: asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13244, timing group from output port.
+Warning 1212: asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13277, timing group from output port.
+Warning 1212: asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13310, timing group from output port.
+Warning 1212: asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13343, timing group from output port.
+Warning 1212: asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13376, timing group from output port.
+Warning 1212: asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 14772, timing group from output port.
+Warning 1212: asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 14805, timing group from output port.
+Warning 1212: asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 14838, timing group from output port.
+
+=== report_checks (worst setup path) -- risc_top ===
+Startpoint: _2772485_ (rising edge-triggered flip-flop clocked by CLK)
+Endpoint: _2904588_ (rising edge-triggered flip-flop clocked by CLK)
+Path Group: CLK
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock CLK (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ _2772485_/CLK (DFFASRHQNx1_ASAP7_75t_R)
+64423.8438 64423.8438 ^ _2772485_/QN (DFFASRHQNx1_ASAP7_75t_R)
+6971340.0000 7035764.0000 v _1649547_/Y (INVx1_ASAP7_75t_R)
+  20.9184 7035785.0000 v _2225599_/Y (OR2x2_ASAP7_75t_R)
+ 219.6430 7036004.5000 ^ _2225600_/Y (AOI21x1_ASAP7_75t_R)
+1205.5353 7037210.5000 v _2225608_/Y (AOI21x1_ASAP7_75t_R)
+2736.6697 7039947.0000 v _2225609_/Y (OR2x2_ASAP7_75t_R)
+  78.2165 7040025.0000 ^ _2225610_/Y (AOI21x1_ASAP7_75t_R)
+ 312.8662 7040338.0000 v _2225644_/Y (AOI21x1_ASAP7_75t_R)
+ 711.2249 7041049.5000 v _2225645_/Y (OR2x2_ASAP7_75t_R)
+  48.2032 7041097.5000 ^ _2225714_/Y (NAND2x1_ASAP7_75t_R)
+  15.9162 7041113.5000 v _2226127_/Y (AOI21x1_ASAP7_75t_R)
+  13.6424 7041127.0000 ^ _2226128_/Y (NOR2x1_ASAP7_75t_R)
+  63.2099 7041190.0000 v _2226129_/Y (AOI21x1_ASAP7_75t_R)
+ 115.9606 7041306.0000 ^ _2226130_/Y (NAND2x1_ASAP7_75t_R)
+  23.6469 7041330.0000 v _2226684_/Y (AOI21x1_ASAP7_75t_R)
+  25.4659 7041355.5000 ^ _2226685_/Y (INVx1_ASAP7_75t_R)
+  14.0972 7041369.5000 v _2226686_/Y (AOI21x1_ASAP7_75t_R)
+  19.0994 7041388.5000 ^ _2228901_/Y (AOI21x1_ASAP7_75t_R)
+  12.2782 7041401.0000 v _2228902_/Y (INVx1_ASAP7_75t_R)
+  13.1877 7041414.0000 ^ _2228903_/Y (AOI21x1_ASAP7_75t_R)
+  19.5541 7041433.5000 v _2228904_/Y (AOI21x1_ASAP7_75t_R)
+  14.5519 7041448.0000 ^ _2228905_/Y (NOR2x1_ASAP7_75t_R)
+   0.0000 7041448.0000 ^ _2904588_/D (DFFHQNx1_ASAP7_75t_R)
+          7041448.0000   data arrival time
+
+1000.0000 1000.0000   clock CLK (rise edge)
+   0.0000 1000.0000   clock network delay (ideal)
+ -80.0000  919.9999   clock uncertainty
+   0.0000  919.9999   clock reconvergence pessimism
+           919.9999 ^ _2904588_/CLK (DFFHQNx1_ASAP7_75t_R)
+ -15.7757  904.2243   library setup time
+           904.2243   data required time
+-------------------------------------------------------------
+           904.2243   data required time
+          -7041448.0000   data arrival time
+-------------------------------------------------------------
+          -7040544.0000   slack (VIOLATED)
+
+
+
+=== report_power -- risc_top ===
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           3.087085e-01 1.782140e-03 5.569604e-05 3.105464e-01  42.5%
+Combinational        4.052564e-01 8.030795e-03 1.249400e-04 4.134122e-01  56.6%
+Clock                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                7.198365e-01 9.835718e-03 1.824910e-04 7.298547e-01 100.0%
+                            98.6%         1.3%         0.0%

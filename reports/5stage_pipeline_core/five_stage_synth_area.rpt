@@ -1,0 +1,24 @@
+
+43. Printing statistics.
+
+=== five_stage_top ===
+
+   Number of wires:                452
+   Number of wire bits:            484
+   Number of public wires:         155
+   Number of public wire bits:     187
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                482
+     AND2x2_ASAP7_75t_R             28
+     DFFASRHQNx1_ASAP7_75t_R       120
+     INVx1_ASAP7_75t_R             120
+     NAND2x1_ASAP7_75t_R            29
+     NOR2x1_ASAP7_75t_R              2
+     OR2x2_ASAP7_75t_R              28
+     TIEHIx1_ASAP7_75t_R           120
+     TIELOx1_ASAP7_75t_R            35
+
+   Chip area for module '\five_stage_top': 65.128860
+

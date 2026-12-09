@@ -1,0 +1,5 @@
+
+37. Executing CHECK pass (checking for obvious problems).
+Checking module core_mem_top...
+Warning: Wire core_mem_top.$abc$2095931$auto$rtlil.cc:3501:MuxGate$1565976 is used but has no driver.
+Found and reported 1 problems.

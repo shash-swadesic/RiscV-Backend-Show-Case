@@ -1,0 +1,78 @@
+# =============================================================================
+# synth_single_cycle_instr_mem.ys
+# Design : instruction_mem  (working_cores/single_cycle_core/instruction_mem.sv)
+#          16KB word-addressable reg array, synthesized standalone because the
+#          combined riscv_core_with_mem netlist reproducibly hangs ABC (see
+#          the blackbox note in synth_core_with_mem.ys). Sum this module's
+#          area with data_mem's and riscv_core_with_mem's (memories
+#          blackboxed there) for the true total.
+# PDK    : ASAP7 7nm, RVT, TT corner, NLDM
+# Tool   : Yosys >= 0.27
+# INVOCATION: cd ~/RiscV-Backend-Show-Case- && yosys -l scripts/yosys/single_cycle_core/yosys_synth_single_cycle_instr_mem.log scripts/yosys/single_cycle_core/synth_single_cycle_instr_mem.ys
+# =============================================================================
+
+exec -- mkdir -p netlist reports
+
+log ==> [1/7] Reading ASAP7 RVT TT liberty files
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+
+log ==> [2/7] Reading RTL
+read_verilog -sv -DSYNTHESIS working_cores/single_cycle_core/instruction_mem.sv
+
+log ==> [3/7] Elaborating
+hierarchy -check -top instruction_mem
+proc
+opt_expr
+opt_clean
+check
+opt -purge
+
+log ==> [4/7] Datapath / memory optimization
+fsm
+opt
+wreduce
+peepopt
+opt_clean
+alumacc
+share
+opt
+memory -nomap
+opt_clean
+memory_map
+opt -full
+techmap
+opt -fast
+
+log ==> [5/7] Sequential mapping (dfflibmap)
+dfflibmap -liberty asap7_pdk/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+opt
+
+log ==> [6/7] Combinational mapping (ABC, hand-verified genlib)
+abc -genlib scripts/yosys/asap7_min.genlib \
+    -script scripts/yosys/abc_asap7.script \
+    -constr scripts/yosys/abc_asap7.constr
+
+log ==> [7/7] Legalizing + reports
+setundef -zero
+opt_clean -purge
+hilomap -hicell TIEHIx1_ASAP7_75t_R H \
+        -locell TIELOx1_ASAP7_75t_R L
+splitnets -ports -driver
+opt_clean -purge
+tee -o reports/single_cycle_core/single_cycle_instr_mem_check.rpt check -mapped
+
+tee -o reports/single_cycle_core/single_cycle_instr_mem_synth_area.rpt stat \
+    -liberty asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib \
+    -liberty asap7_pdk/lib/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib \
+    -liberty asap7_pdk/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib \
+    -liberty asap7_pdk/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib \
+    -liberty asap7_pdk/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+
+write_verilog -noattr -noexpr -nohex -nodec netlist/single_cycle_core/single_cycle_instr_mem_mapped.v
+write_blif netlist/single_cycle_core/single_cycle_instr_mem.blif
+
+log ==> [DONE] netlist/single_cycle_core/single_cycle_instr_mem_mapped.v + reports/ written

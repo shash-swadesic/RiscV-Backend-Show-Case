@@ -1,0 +1,25 @@
+
+65. Printing statistics.
+
+=== risc_top ===
+
+   Number of wires:             1534525
+   Number of wire bits:         1649848
+   Number of public wires:       16475
+   Number of public wire bits:  131794
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:             1518117
+     AND2x2_ASAP7_75t_R         154252
+     AOI21x1_ASAP7_75t_R        495321
+     DFFASRHQNx1_ASAP7_75t_R        32
+     DFFHQNx1_ASAP7_75t_R       263619
+     INVx1_ASAP7_75t_R          165583
+     NAND2x1_ASAP7_75t_R         42809
+     NOR2x1_ASAP7_75t_R         308759
+     OR2x2_ASAP7_75t_R           87710
+     TIEHIx1_ASAP7_75t_R            32
+
+   Chip area for module '\risc_top': 193823.676898
+

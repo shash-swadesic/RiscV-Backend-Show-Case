@@ -1,0 +1,125 @@
+# =============================================================================
+# synth_core_with_mem.ys
+# Design : riscv_core_with_mem  (working_cores/single_cycle_core/ — single-cycle RISC-V core + IMEM/DMEM)
+# PDK    : ASAP7 7nm, RVT, TT corner, NLDM
+# Tool   : Yosys >= 0.27
+# INVOCATION: cd ~/RiscV-Backend-Show-Case- && yosys -l scripts/yosys/single_cycle_core/yosys_synth_core_with_mem.log scripts/yosys/single_cycle_core/synth_core_with_mem.ys
+# =============================================================================
+
+exec -- mkdir -p netlist reports
+
+log ==> [1/8] Reading ASAP7 RVT TT liberty files
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+
+log ==> [2/8] Reading RTL (riscv_core_with_mem hierarchy)
+read_verilog -sv -DSYNTHESIS \
+    working_cores/single_cycle_core/adder.sv \
+    working_cores/single_cycle_core/mux21.sv \
+    working_cores/single_cycle_core/mux31.sv \
+    working_cores/single_cycle_core/program_counter.sv \
+    working_cores/single_cycle_core/pc_cntrl.sv \
+    working_cores/single_cycle_core/if_stage.sv \
+    working_cores/single_cycle_core/decoder.sv \
+    working_cores/single_cycle_core/imm_generator.sv \
+    working_cores/single_cycle_core/reg_file.sv \
+    working_cores/single_cycle_core/main_control.sv \
+    working_cores/single_cycle_core/id_stage.sv \
+    working_cores/single_cycle_core/and_gate.sv \
+    working_cores/single_cycle_core/if_adder.sv \
+    working_cores/single_cycle_core/alu.sv \
+    working_cores/single_cycle_core/alu_control.sv \
+    working_cores/single_cycle_core/execution.sv \
+    working_cores/single_cycle_core/control_gen.sv \
+    working_cores/single_cycle_core/wb_stage.sv \
+    working_cores/single_cycle_core/single_cycle_riscV.sv \
+    working_cores/single_cycle_core/rst_sync.sv \
+    working_cores/single_cycle_core/instruction_mem.sv \
+    working_cores/single_cycle_core/data_mem.sv \
+    working_cores/single_cycle_core/memory_interface.sv \
+    working_cores/single_cycle_core/riscv_core_with_mem.sv
+
+log ==> [2b/8] Blackboxing instruction_mem/data_mem (mapped standalone instead)
+# The combined riscv_core_with_mem netlist (memories + datapath flattened
+# together, ~825K-1.65M gates) reproducibly hangs ABC at the "Executing
+# ABC" entry point -- confirmed via zero CPU-time progress across four
+# separate attempts (original full script, lite script without
+# scorr/dc2/dretime, minimal structural-only script), independent of gate
+# count (halving gates via a memory RTL fix didn't help) or which ABC
+# passes ran. CV32E40P (more total gates, real 32KB memory) and the
+# 5-stage core (real 16KB memory) both mapped fine with the same genlib/
+# script/constr, so this is specific to something in this design's
+# combined netlist shape, not scale. Decomposing the problem sidesteps it:
+# blackbox the two memory modules here (logic-only netlist is tiny and
+# safe to map), and synthesize instruction_mem/data_mem standalone via
+# synth_single_cycle_mem.ys. Sum of the three stat reports = true total
+# area (see reports/single_cycle_core/core_with_mem_total_area.txt).
+blackbox instruction_mem data_mem
+
+log ==> [3/8] Elaborating riscv_core_with_mem
+hierarchy -check -top riscv_core_with_mem
+proc
+opt_expr
+opt_clean
+check
+flatten
+opt -purge
+
+log ==> [4/8] Datapath / FSM / memory optimization
+fsm
+opt
+wreduce
+peepopt
+opt_clean
+alumacc
+share
+opt
+memory -nomap
+opt_clean
+memory_map
+opt -full
+techmap
+opt -fast
+
+log ==> [5/8] Sequential mapping (dfflibmap)
+dfflibmap -liberty asap7_pdk/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+opt
+
+log ==> [6/8] Combinational mapping (ABC, hand-verified genlib)
+# Same rationale as synth_5stage.ys: ABC's liberty->genlib auto-converter
+# cannot parse ASAP7's pin-function syntax, so we steer mapping with the
+# hand-built genlib; real area/timing still comes from `stat -liberty` below.
+# With instruction_mem/data_mem blackboxed above, this netlist is just the
+# datapath logic (small) -- safe to use the full/proven abc_asap7.script.
+abc -genlib scripts/yosys/asap7_min.genlib \
+    -script scripts/yosys/abc_asap7.script \
+    -constr scripts/yosys/abc_asap7.constr
+
+log ==> [7/8] Legalizing netlist
+setundef -zero
+opt_clean -purge
+hilomap -hicell TIEHIx1_ASAP7_75t_R H \
+        -locell TIELOx1_ASAP7_75t_R L
+splitnets -ports -driver
+opt_clean -purge
+tee -o reports/single_cycle_core/core_with_mem_check.rpt check -mapped
+
+log ==> [8/8] Reports and netlist export
+tee -o reports/single_cycle_core/core_with_mem_synth_area.rpt stat \
+    -liberty asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib \
+    -liberty asap7_pdk/lib/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib \
+    -liberty asap7_pdk/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib \
+    -liberty asap7_pdk/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib \
+    -liberty asap7_pdk/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+
+tee -o reports/single_cycle_core/core_with_mem_ltp.rpt ltp -noff
+stat -liberty asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib
+
+write_verilog -noattr -noexpr -nohex -nodec netlist/single_cycle_core/core_with_mem_mapped.v
+write_blif netlist/single_cycle_core/core_with_mem.blif
+write_json netlist/single_cycle_core/core_with_mem.json
+
+log ==> [DONE] netlist/single_cycle_core/core_with_mem_mapped.v + reports/ written

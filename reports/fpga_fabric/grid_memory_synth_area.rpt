@@ -1,0 +1,23 @@
+
+122. Printing statistics.
+
+=== grid_memory ===
+
+   Number of wires:             105676
+   Number of wire bits:         105676
+   Number of public wires:          60
+   Number of public wire bits:      60
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:             105634
+     AND2x2_ASAP7_75t_R            289
+     AOI21x1_ASAP7_75t_R         33822
+     DFFHQNx1_ASAP7_75t_R        18450
+     INVx1_ASAP7_75t_R            9250
+     NAND2x1_ASAP7_75t_R          3329
+     NOR2x1_ASAP7_75t_R          27821
+     OR2x2_ASAP7_75t_R           12673
+
+   Chip area for module '\grid_memory': 13588.530840
+

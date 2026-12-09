@@ -1,0 +1,573 @@
+
+121. Printing statistics.
+
+=== ADDF ===
+
+   Number of wires:                 12
+   Number of wire bits:             12
+   Number of public wires:           5
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  9
+     AND2x2_ASAP7_75t_R              1
+     INVx1_ASAP7_75t_R               1
+     NAND2x1_ASAP7_75t_R             5
+     OR2x2_ASAP7_75t_R               2
+
+   Chip area for module '\ADDF': 0.743580
+
+=== DFFR ===
+
+   Number of wires:                  7
+   Number of wire bits:              7
+   Number of public wires:           5
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  4
+     DFFASRHQNx1_ASAP7_75t_R         1
+     INVx1_ASAP7_75t_R               2
+     TIEHIx1_ASAP7_75t_R             1
+
+   Chip area for module '\DFFR': 0.510300
+
+=== DFFSRQ ===
+
+   Number of wires:                  8
+   Number of wire bits:              8
+   Number of public wires:           5
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  4
+     DFFASRHQNx1_ASAP7_75t_R         1
+     INVx1_ASAP7_75t_R               2
+     NAND2x1_ASAP7_75t_R             1
+
+   Chip area for module '\DFFSRQ': 0.554040
+
+=== INVTX1 ===
+
+   Number of wires:                  2
+   Number of wire bits:              2
+   Number of public wires:           2
+   Number of public wire bits:       2
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     INVx1_ASAP7_75t_R               1
+
+   Chip area for module '\INVTX1': 0.043740
+
+=== OR2 ===
+
+   Number of wires:                  3
+   Number of wire bits:              3
+   Number of public wires:           3
+   Number of public wire bits:       3
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     OR2x2_ASAP7_75t_R               1
+
+   Chip area for module '\OR2': 0.087480
+
+=== TGATE ===
+
+   Number of wires:                  4
+   Number of wire bits:              4
+   Number of public wires:           4
+   Number of public wire bits:       4
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== buf4 ===
+
+   Number of wires:                  2
+   Number of wire bits:              2
+   Number of public wires:           2
+   Number of public wire bits:       2
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== const1 ===
+
+   Number of wires:                  1
+   Number of wire bits:              1
+   Number of public wires:           1
+   Number of public wire bits:       1
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     TIEHIx1_ASAP7_75t_R             1
+
+   Chip area for module '\const1': 0.043740
+
+=== direct_interc ===
+
+   Number of wires:                  2
+   Number of wire bits:              2
+   Number of public wires:           2
+   Number of public wire bits:       2
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== frac_lut6 ===
+
+   Number of wires:                 22
+   Number of wire bits:            159
+   Number of public wires:          22
+   Number of public wire bits:     159
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 15
+     INVTX1                          6
+     OR2                             2
+     buf4                            6
+     frac_lut6_mux                   1
+
+   Area for cell type \INVTX1 is unknown!
+   Area for cell type \buf4 is unknown!
+   Area for cell type \OR2 is unknown!
+   Area for cell type \frac_lut6_mux is unknown!
+
+=== frac_lut6_DFFR_mem ===
+
+   Number of wires:                136
+   Number of wire bits:            136
+   Number of public wires:         136
+   Number of public wire bits:     136
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 66
+     DFFR                           66
+
+   Area for cell type \DFFR is unknown!
+
+=== frac_lut6_mux ===
+
+   Number of wires:                153
+   Number of wire bits:            226
+   Number of public wires:         153
+   Number of public wire bits:     226
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                150
+     INVTX1                         71
+     buf4                           16
+     frac_lut6_mux_basis_input2_mem1     63
+
+   Area for cell type \INVTX1 is unknown!
+   Area for cell type \buf4 is unknown!
+   Area for cell type \frac_lut6_mux_basis_input2_mem1 is unknown!
+
+=== frac_lut6_mux_basis_input2_mem1 ===
+
+   Number of wires:                  4
+   Number of wire bits:              5
+   Number of public wires:           4
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  2
+     TGATE                           2
+
+   Area for cell type \TGATE is unknown!
+
+=== grid_clb ===
+
+   Number of wires:                 42
+   Number of wire bits:             42
+   Number of public wires:          42
+   Number of public wire bits:      42
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     logical_tile_clb_mode_clb_      1
+
+   Area for cell type \logical_tile_clb_mode_clb_ is unknown!
+
+=== logical_tile_clb_mode_clb_ ===
+
+   Number of wires:                134
+   Number of wire bits:            689
+   Number of public wires:         134
+   Number of public wire bits:     689
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 69
+     direct_interc                  17
+     logical_tile_clb_mode_default__fle      4
+     mux_2level_size32              24
+     mux_2level_size32_mem          24
+
+   Area for cell type \logical_tile_clb_mode_default__fle is unknown!
+   Area for cell type \direct_interc is unknown!
+   Area for cell type \mux_2level_size32 is unknown!
+   Area for cell type \mux_2level_size32_mem is unknown!
+
+=== logical_tile_clb_mode_default__fle ===
+
+   Number of wires:                 23
+   Number of wire bits:             29
+   Number of public wires:          23
+   Number of public wire bits:      29
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 12
+     direct_interc                  11
+     logical_tile_clb_mode_default__fle_mode_physical__fabric      1
+
+   Area for cell type \direct_interc is unknown!
+   Area for cell type \logical_tile_clb_mode_default__fle_mode_physical__fabric is unknown!
+
+=== logical_tile_clb_mode_default__fle_mode_physical__fabric ===
+
+   Number of wires:                 43
+   Number of wire bits:             64
+   Number of public wires:          43
+   Number of public wire bits:      64
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 26
+     direct_interc                  17
+     logical_tile_clb_mode_default__fle_mode_physical__fabric_mode_default__adder      2
+     logical_tile_clb_mode_default__fle_mode_physical__fabric_mode_default__ff      2
+     logical_tile_clb_mode_default__fle_mode_physical__fabric_mode_default__frac_logic      1
+     mux_1level_tapbuf_size3         2
+     mux_1level_tapbuf_size3_mem      2
+
+   Area for cell type \direct_interc is unknown!
+   Area for cell type \logical_tile_clb_mode_default__fle_mode_physical__fabric_mode_default__frac_logic is unknown!
+   Area for cell type \logical_tile_clb_mode_default__fle_mode_physical__fabric_mode_default__ff is unknown!
+   Area for cell type \logical_tile_clb_mode_default__fle_mode_physical__fabric_mode_default__adder is unknown!
+   Area for cell type \mux_1level_tapbuf_size3 is unknown!
+   Area for cell type \mux_1level_tapbuf_size3_mem is unknown!
+
+=== logical_tile_clb_mode_default__fle_mode_physical__fabric_mode_default__adder ===
+
+   Number of wires:                  5
+   Number of wire bits:              5
+   Number of public wires:           5
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     ADDF                            1
+
+   Area for cell type \ADDF is unknown!
+
+=== logical_tile_clb_mode_default__fle_mode_physical__fabric_mode_default__ff ===
+
+   Number of wires:                  6
+   Number of wire bits:              6
+   Number of public wires:           6
+   Number of public wire bits:       6
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     DFFSRQ                          1
+
+   Area for cell type \DFFSRQ is unknown!
+
+=== logical_tile_clb_mode_default__fle_mode_physical__fabric_mode_default__frac_logic ===
+
+   Number of wires:                 23
+   Number of wire bits:             36
+   Number of public wires:          23
+   Number of public wire bits:      36
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 14
+     direct_interc                  11
+     logical_tile_clb_mode_default__fle_mode_physical__fabric_mode_default__frac_logic_mode_default__frac_lut6      1
+     mux_1level_tapbuf_size2         1
+     mux_1level_tapbuf_size2_mem      1
+
+   Area for cell type \direct_interc is unknown!
+   Area for cell type \logical_tile_clb_mode_default__fle_mode_physical__fabric_mode_default__frac_logic_mode_default__frac_lut6 is unknown!
+   Area for cell type \mux_1level_tapbuf_size2 is unknown!
+   Area for cell type \mux_1level_tapbuf_size2_mem is unknown!
+
+=== logical_tile_clb_mode_default__fle_mode_physical__fabric_mode_default__frac_logic_mode_default__frac_lut6 ===
+
+   Number of wires:                 12
+   Number of wire bits:            149
+   Number of public wires:          12
+   Number of public wire bits:     149
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  2
+     frac_lut6                       1
+     frac_lut6_DFFR_mem              1
+
+   Area for cell type \frac_lut6 is unknown!
+   Area for cell type \frac_lut6_DFFR_mem is unknown!
+
+=== mux_1level_tapbuf_basis_input3_mem3 ===
+
+   Number of wires:                  4
+   Number of wire bits:             10
+   Number of public wires:           4
+   Number of public wire bits:      10
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  3
+     TGATE                           3
+
+   Area for cell type \TGATE is unknown!
+
+=== mux_1level_tapbuf_basis_input4_mem4 ===
+
+   Number of wires:                  4
+   Number of wire bits:             13
+   Number of public wires:           4
+   Number of public wire bits:      13
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  4
+     TGATE                           4
+
+   Area for cell type \TGATE is unknown!
+
+=== mux_1level_tapbuf_size2 ===
+
+   Number of wires:                  8
+   Number of wire bits:             13
+   Number of public wires:           8
+   Number of public wire bits:      13
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  5
+     INVTX1                          2
+     const1                          1
+     mux_1level_tapbuf_basis_input3_mem3      1
+     tap_buf4                        1
+
+   Area for cell type \const1 is unknown!
+   Area for cell type \INVTX1 is unknown!
+   Area for cell type \tap_buf4 is unknown!
+   Area for cell type \mux_1level_tapbuf_basis_input3_mem3 is unknown!
+
+=== mux_1level_tapbuf_size2_mem ===
+
+   Number of wires:                 10
+   Number of wire bits:             10
+   Number of public wires:          10
+   Number of public wire bits:      10
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  3
+     DFFR                            3
+
+   Area for cell type \DFFR is unknown!
+
+=== mux_1level_tapbuf_size3 ===
+
+   Number of wires:                  9
+   Number of wire bits:             17
+   Number of public wires:           9
+   Number of public wire bits:      17
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  6
+     INVTX1                          3
+     const1                          1
+     mux_1level_tapbuf_basis_input4_mem4      1
+     tap_buf4                        1
+
+   Area for cell type \const1 is unknown!
+   Area for cell type \INVTX1 is unknown!
+   Area for cell type \tap_buf4 is unknown!
+   Area for cell type \mux_1level_tapbuf_basis_input4_mem4 is unknown!
+
+=== mux_1level_tapbuf_size3_mem ===
+
+   Number of wires:                 12
+   Number of wire bits:             12
+   Number of public wires:          12
+   Number of public wire bits:      12
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  4
+     DFFR                            4
+
+   Area for cell type \DFFR is unknown!
+
+=== mux_2level_basis_input3_mem3 ===
+
+   Number of wires:                  4
+   Number of wire bits:             10
+   Number of public wires:           4
+   Number of public wire bits:      10
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  3
+     TGATE                           3
+
+   Area for cell type \TGATE is unknown!
+
+=== mux_2level_basis_input6_mem6 ===
+
+   Number of wires:                  4
+   Number of wire bits:             19
+   Number of public wires:           4
+   Number of public wire bits:      19
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  6
+     TGATE                           6
+
+   Area for cell type \TGATE is unknown!
+
+=== mux_2level_size32 ===
+
+   Number of wires:                 44
+   Number of wire bits:             97
+   Number of public wires:          44
+   Number of public wire bits:      97
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 41
+     INVTX1                         33
+     const1                          1
+     mux_2level_basis_input3_mem3      1
+     mux_2level_basis_input6_mem6      6
+
+   Area for cell type \const1 is unknown!
+   Area for cell type \INVTX1 is unknown!
+   Area for cell type \mux_2level_basis_input6_mem6 is unknown!
+   Area for cell type \mux_2level_basis_input3_mem3 is unknown!
+
+=== mux_2level_size32_mem ===
+
+   Number of wires:                 28
+   Number of wire bits:             28
+   Number of public wires:          28
+   Number of public wire bits:      28
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 12
+     DFFR                           12
+
+   Area for cell type \DFFR is unknown!
+
+=== tap_buf4 ===
+
+   Number of wires:                  2
+   Number of wire bits:              2
+   Number of public wires:           2
+   Number of public wire bits:       2
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     INVx1_ASAP7_75t_R               1
+
+   Chip area for module '\tap_buf4': 0.043740
+
+=== design hierarchy ===
+
+   grid_clb                          1
+     logical_tile_clb_mode_clb_      1
+       direct_interc                17
+       logical_tile_clb_mode_default__fle      4
+         direct_interc              11
+         logical_tile_clb_mode_default__fle_mode_physical__fabric      1
+           direct_interc            17
+           logical_tile_clb_mode_default__fle_mode_physical__fabric_mode_default__adder      2
+             ADDF                    1
+           logical_tile_clb_mode_default__fle_mode_physical__fabric_mode_default__ff      2
+             DFFSRQ                  1
+           logical_tile_clb_mode_default__fle_mode_physical__fabric_mode_default__frac_logic      1
+             direct_interc          11
+             logical_tile_clb_mode_default__fle_mode_physical__fabric_mode_default__frac_logic_mode_default__frac_lut6      1
+               frac_lut6             1
+                 INVTX1              6
+                 OR2                 2
+                 buf4                6
+                 frac_lut6_mux       1
+                   INVTX1           71
+                   buf4             16
+                   frac_lut6_mux_basis_input2_mem1     63
+                     TGATE           2
+               frac_lut6_DFFR_mem      1
+                 DFFR               66
+             mux_1level_tapbuf_size2      1
+               INVTX1                2
+               const1                1
+               mux_1level_tapbuf_basis_input3_mem3      1
+                 TGATE               3
+               tap_buf4              1
+             mux_1level_tapbuf_size2_mem      1
+               DFFR                  3
+           mux_1level_tapbuf_size3      2
+             INVTX1                  3
+             const1                  1
+             mux_1level_tapbuf_basis_input4_mem4      1
+               TGATE                 4
+             tap_buf4                1
+           mux_1level_tapbuf_size3_mem      2
+             DFFR                    4
+       mux_2level_size32            24
+         INVTX1                     33
+         const1                      1
+         mux_2level_basis_input3_mem3      1
+           TGATE                     3
+         mux_2level_basis_input6_mem6      6
+           TGATE                     6
+       mux_2level_size32_mem        24
+         DFFR                       12
+
+   Number of wires:              18746
+   Number of wire bits:          24857
+   Number of public wires:       17474
+   Number of public wire bits:   23585
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3676
+     AND2x2_ASAP7_75t_R              8
+     DFFASRHQNx1_ASAP7_75t_R       604
+     INVx1_ASAP7_75t_R            2360
+     NAND2x1_ASAP7_75t_R            48
+     OR2x2_ASAP7_75t_R              24
+     TIEHIx1_ASAP7_75t_R           632
+
+   Chip area for top module '\grid_clb': 366.832800
+

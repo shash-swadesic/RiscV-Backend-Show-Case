@@ -1,11 +1,11 @@
 # =============================================================
 # innovus_pnr.tcl - Cadence Innovus place & route
 # Takes the Genus (or DC) netlist as input.
-# Usage: innovus -files innovus_pnr.tcl -init "set CORE single_cycle"
+# Usage: innovus -files innovus_pnr.tcl -init "set CORE single_cycle_core"
 # =============================================================
 
-if {![info exists CORE]} { set CORE "single_cycle" }
-source ../config/config_${CORE}.tcl
+if {![info exists CORE]} { set CORE "single_cycle_core" }
+source ../${CORE}/config.tcl
 
 set PDK_DIR    "../../asap7_pdk"
 set NETLIST    "../cadence/genus_outputs_${CORE}/${DESIGN_NAME}_netlist.v"
@@ -32,9 +32,8 @@ puts $mmmc_fh "create_library_set -name tt_libs -timing \[list \
     $PDK_DIR/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib \
     $PDK_DIR/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib \
     $PDK_DIR/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib\]"
-puts $mmmc_fh "create_timing_condition -name tt_cond -library_sets \[list tt_libs\]"
 puts $mmmc_fh "create_rc_corner -name rc_typ -qrc_tech $PDK_DIR/rcx_patterns.rules"
-puts $mmmc_fh "create_delay_corner -name delay_tt -timing_condition tt_cond -rc_corner rc_typ"
+puts $mmmc_fh "create_delay_corner -name delay_tt -library_set tt_libs -rc_corner rc_typ"
 puts $mmmc_fh "create_constraint_mode -name func_mode -sdc_files \[list $SDC_FILE\]"
 puts $mmmc_fh "create_analysis_view -name view_tt -constraint_mode func_mode -delay_corner delay_tt"
 puts $mmmc_fh "set_analysis_view -setup \[list view_tt\] -hold \[list view_tt\]"

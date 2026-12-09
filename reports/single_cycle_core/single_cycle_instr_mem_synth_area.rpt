@@ -1,0 +1,23 @@
+
+37. Printing statistics.
+
+=== instruction_mem ===
+
+   Number of wires:             659781
+   Number of wire bits:         659843
+   Number of public wires:          38
+   Number of public wire bits:     100
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:             659775
+     AND2x2_ASAP7_75t_R          37527
+     AOI21x1_ASAP7_75t_R        215325
+     DFFHQNx1_ASAP7_75t_R       131104
+     INVx1_ASAP7_75t_R           65577
+     NAND2x1_ASAP7_75t_R          4117
+     NOR2x1_ASAP7_75t_R         206094
+     OR2x2_ASAP7_75t_R              31
+
+   Chip area for module '\instruction_mem': 87888.604500
+

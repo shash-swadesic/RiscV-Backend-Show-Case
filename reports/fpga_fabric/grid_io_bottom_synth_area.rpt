@@ -1,0 +1,19 @@
+
+122. Printing statistics.
+
+=== grid_io_bottom ===
+
+   Number of wires:                 45
+   Number of wire bits:             52
+   Number of public wires:          28
+   Number of public wire bits:      35
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 25
+     DFFASRHQNx1_ASAP7_75t_R         8
+     INVx1_ASAP7_75t_R               9
+     TIEHIx1_ASAP7_75t_R             8
+
+   Chip area for module '\grid_io_bottom': 3.776220
+

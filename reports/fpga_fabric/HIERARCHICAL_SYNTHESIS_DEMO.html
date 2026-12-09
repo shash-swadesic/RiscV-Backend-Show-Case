@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hierarchical Synthesis Demo — grid_clb</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    max-width: 860px;
+    margin: 40px auto;
+    padding: 0 20px;
+    line-height: 1.55;
+    color: #1a1a1a;
+  }
+  h1 { font-size: 1.6em; border-bottom: 2px solid #333; padding-bottom: 8px; }
+  h2 { font-size: 1.25em; margin-top: 2em; border-bottom: 1px solid #ccc; padding-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.95em; }
+  th, td { border: 1px solid #bbb; padding: 6px 10px; text-align: right; }
+  th { background: #f0f0f0; text-align: right; }
+  td:first-child, th:first-child { text-align: left; }
+  code { background: #f2f2f2; padding: 1px 5px; border-radius: 3px; font-size: 0.92em; }
+  pre { background: #f2f2f2; padding: 10px 14px; border-radius: 5px; overflow-x: auto; font-size: 0.88em; }
+  .callout {
+    background: #fff8e1;
+    border-left: 4px solid #e0a800;
+    padding: 10px 16px;
+    margin: 1em 0;
+  }
+  .metric-table td:nth-child(2), .metric-table th:nth-child(2) { font-weight: 600; }
+  .small { color: #555; font-size: 0.9em; }
+</style>
+</head>
+<body>
+
+<h1>Hierarchical Synthesis Demo — grid_clb Tile</h1>
+<p class="small">Follow-up to <code>FPGA_FABRIC_METHODOLOGY.md</code>. Demonstrates real hierarchical (non-flattened) synthesis at single-tile scale, as requested in place of full-fabric hierarchical synthesis (not possible on this machine — see that report §2).</p>
+
+<h2>Summary</h2>
+<table class="metric-table">
+<tr><th>Metric</th><th>Value</th></tr>
+<tr><td>Block synthesized</td><td>grid_clb</td></tr>
+<tr><td>Instances of grid_clb in fabric</td><td>31,685</td></tr>
+<tr><td>Modules preserved in hierarchical netlist</td><td>30</td></tr>
+<tr><td>Area — flat (existing fabric report)</td><td>278.51</td></tr>
+<tr><td>Area — hierarchical (this demo)</td><td>366.83</td></tr>
+<tr><td>Difference</td><td>+88.33 (+31.7%)</td></tr>
+</table>
+
+<div class="callout">
+The hierarchical result is <b>31.7% larger</b> than the flat result for the identical block. This is expected: flattening lets the optimizer cancel/merge logic across former module boundaries; preserving hierarchy forgoes those optimizations. This gap should <b>not</b> be assumed constant across all 59 block types — see §5.
+</div>
+
+<h2>1. Objective</h2>
+<p>Show a real hierarchical-synthesis netlist for one representative tile, since full-fabric hierarchical synthesis of <code>fpga_top.v</code> (504MB, ~148,547 instances) is not achievable on this 30GB machine (measured OOM during frontend parsing — see <code>FPGA_FABRIC_METHODOLOGY.md</code> §2). <code>grid_clb</code> was chosen: it's the single largest-instance-count tile type (31,685 instances, 22.3% of total fabric area) and has real internal logic hierarchy worth preserving.</p>
+
+<h2>2. Method</h2>
+<p>Reused the existing per-unit flow (<code>read_fabric_blocks.ys</code> + <code>synth_unit_body.ys</code>, same ASAP7 RVT/TT liberty files, same ABC genlib/script/constraints as every other synthesis run in this repo) with exactly one change: the <code>flatten</code> step was removed, producing <code>synth_unit_body_hierarchical.ys</code>. Everything else — RTL read, optimization passes, <code>dfflibmap</code>, <code>abc -genlib</code>, legalization, <code>stat -liberty</code> — is identical to the flat flow.</p>
+<pre>yosys -l scripts/yosys/fpga_fabric/logs/grid_clb_hierarchical.log -p "
+    script scripts/yosys/fpga_fabric/read_fabric_blocks.ys
+    hierarchy -check -top grid_clb
+    script scripts/yosys/fpga_fabric/synth_unit_body_hierarchical.ys
+    tee -o reports/fpga_fabric/grid_clb_hierarchical_synth_area.rpt stat &lt;5 ASAP7 RVT/TT liberty files&gt;
+    write_verilog -noattr -noexpr -nohex -nodec netlist/fpga_fabric/grid_clb_hierarchical_mapped.v
+"</pre>
+<p>Runtime: 3.4s CPU, 210MB peak memory — trivial. Confirms the memory wall is specific to <code>fpga_top.v</code>'s full instance count, not to hierarchy-preserving synthesis itself.</p>
+
+<h2>3. Result: a real hierarchical netlist</h2>
+<p><code>netlist/fpga_fabric/grid_clb_hierarchical_mapped.v</code> keeps grid_clb's actual internal module structure intact — 30 distinct modules, each independently mapped to ASAP7 gates and instantiated (not inlined) by its parent, down to leaf primitives:</p>
+<pre>grid_clb
+ └─ logical_tile_clb_mode_clb_
+     └─ logical_tile_clb_mode_default__fle
+         └─ logical_tile_clb_mode_default__fle_mode_physical__fabric
+             ├─ ..._mode_default__adder   (ADDF)
+             ├─ ..._mode_default__ff      (DFFR)
+             └─ ..._mode_default__frac_logic
+                 └─ ..._mode_default__frac_lut6
+                     └─ frac_lut6 → frac_lut6_mux → frac_lut6_mux_basis_input2_mem1
+                                  → frac_lut6_DFFR_mem
+     (plus mux_1level_tapbuf_*, mux_2level_*, TGATE, buf4, tap_buf4, INVTX1,
+      OR2, direct_interc, const1 — all kept as separate mapped modules)</pre>
+
+<h2>4. Area comparison — flat vs. hierarchical</h2>
+<table>
+<tr><th>Synthesis mode</th><th>Chip area for grid_clb</th><th>Cells</th><th>DFF-type cells</th></tr>
+<tr><td>Flat (existing fabric flow, <code>flatten</code> applied)</td><td>278.507160</td><td>—<span class="small"> (see fabric_area_summary.csv)</span></td><td>—</td></tr>
+<tr><td>Hierarchical (this demo, no <code>flatten</code>)</td><td>366.832800</td><td>3,676</td><td>604 (<code>DFFASRHQNx1</code>)</td></tr>
+</table>
+<p>Same RTL, same liberty files, same ABC genlib/constraints — the only variable changed is whether module boundaries were collapsed before mapping. The <b>+31.7%</b> gap is entirely attributable to lost cross-boundary optimization opportunity when hierarchy is preserved.</p>
+
+<h2>5. What this does <em>not</em> prove — extrapolation caveat</h2>
+<p>The existing fabric-wide total (39,533,254.53) was built from <b>flat</b> per-unit synthesis of all 59 block types. This demo shows that for <code>grid_clb</code> specifically, the hierarchical number is meaningfully different — not the same result under a different label. It would be incorrect to apply grid_clb's +31.7% uniformly across all 59 types to "extrapolate" a hierarchical fabric total:</p>
+<ul>
+<li><code>grid_clb</code>, <code>grid_memory</code>, <code>grid_mult_36</code> have deep internal logic hierarchy (multiple nested modules with real gates) — likely to show a similar or larger gap.</li>
+<li><code>sb_*</code>, <code>cbx_*</code>, <code>cby_*</code> (switch boxes / connection boxes) are mostly one shallow level of muxes and wires — much less cross-boundary optimization to lose, so the gap is likely smaller, possibly near zero.</li>
+</ul>
+<p>A trustworthy hierarchical fabric-wide total requires re-running all 59 types through the hierarchical (non-flattened) script, not scaling this one data point.</p>
+
+<h2>6. Reproduction</h2>
+<pre>cd ~/RiscV-Backend-Show-Case-
+yosys -l scripts/yosys/fpga_fabric/logs/grid_clb_hierarchical.log -p "
+    script scripts/yosys/fpga_fabric/read_fabric_blocks.ys
+    hierarchy -check -top grid_clb
+    script scripts/yosys/fpga_fabric/synth_unit_body_hierarchical.ys
+    tee -o reports/fpga_fabric/grid_clb_hierarchical_synth_area.rpt stat \
+        -liberty asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib \
+        -liberty asap7_pdk/lib/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib \
+        -liberty asap7_pdk/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib \
+        -liberty asap7_pdk/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib \
+        -liberty asap7_pdk/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+    write_verilog -noattr -noexpr -nohex -nodec netlist/fpga_fabric/grid_clb_hierarchical_mapped.v
+"</pre>
+
+<h2>7. Summary for a reader with no prior context</h2>
+<p>Since the full 148,547-instance fabric can't be synthesized in one pass on this machine, the fabric-wide area (§ previous report) was built by synthesizing each of the 59 unique block types standalone and flattening each one's internal structure before mapping. Per a request to instead show a genuine <i>hierarchical</i> synthesis (module boundaries kept, not collapsed), the single largest tile type — grid_clb, 31,685 instances — was re-synthesized with hierarchy preserved. It produced a real 30-module netlist and an area of 366.83, versus 278.51 for the flat version of the same block — about 32% larger, because preserving hierarchy forgoes optimizations that only work across module boundaries. This is a known, expected synthesis trade-off, not an error. It also confirms the hierarchical approach itself is computationally cheap (seconds, not the OOM seen when the full fabric top is attempted) — the blocker is purely the 148K-instance scale of <code>fpga_top.v</code>, not hierarchy preservation. Extending this to a fabric-wide hierarchical total would mean re-running all 59 types this way, not scaling this one result.</p>
+
+</body>
+</html>

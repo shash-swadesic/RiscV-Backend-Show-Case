@@ -1,0 +1,20 @@
+
+122. Printing statistics.
+
+=== grid_clb ===
+
+   Number of wires:               1830
+   Number of wire bits:           1830
+   Number of public wires:         637
+   Number of public wire bits:     637
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1798
+     DFFASRHQNx1_ASAP7_75t_R       596
+     INVx1_ASAP7_75t_R             598
+     TIEHIx1_ASAP7_75t_R           596
+     TIELOx1_ASAP7_75t_R             8
+
+   Chip area for module '\grid_clb': 278.507160
+

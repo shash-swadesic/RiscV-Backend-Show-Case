@@ -1,0 +1,56 @@
+# =============================================================================
+# elaborate_fpga_fabric.ys
+# Design : fpga_top (OpenFPGA/VTR-generated eFPGA fabric -- University of
+#          Utah toolflow, k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm
+#          architecture, MIN_ROUTE_CHAN_WIDTH task run)
+# Source : working_cores/FPGA/SRC/fabric_netlists_local.v (a filelist of
+#          `include`s -- NOT gate-level content itself). This is a corrected
+#          copy of the tool-generated working_cores/FPGA/SRC/fabric_netlists.v:
+#          every `include path in the original pointed at
+#          $WORKAREA/openfpga_flow/... (the machine that originally ran
+#          OpenFPGA), which does not exist here. All 87 include targets were
+#          verified to exist locally under working_cores/FPGA/{verilog,SRC}
+#          before rewriting; only the path strings changed, nothing else.
+#
+# SCOPE OF THIS SCRIPT: elaboration + hierarchy check + raw `stat` ONLY.
+#   This fabric is ~2 orders of magnitude larger than any of the 3 RV32I
+#   cores already synthesized in this repo (31,680 CLB tiles + 896 memory
+#   tiles + ~820 I/O tiles + dozens of routing switch/connection-box types).
+#   fpga_top.v alone is a 504MB flat netlist. Before attempting real ABC
+#   gate-mapping (expensive, and already needed splitting for far smaller
+#   designs -- see reports/SYNTHESIS_STATUS_REPORT.md SS3.4), we first need
+#   to confirm the design even elaborates and get real module/instance
+#   counts via `stat` (RTL-level, no liberty mapping yet). Extend this
+#   script with memory_map/dfflibmap/abc/etc. (same shape as
+#   scripts/yosys/cv32e40p_core/synth_cv32e40p_with_mem.ys) only after this
+#   step is confirmed to complete cleanly.
+#
+# WHY read_slang INSTEAD OF read_verilog -sv:
+#   Same reasoning as the CV32E40P flow: most of this fabric's RTL is plain
+#   Verilog-2001, but verilog/gpio.v uses real SystemVerilog (always_ff /
+#   always_comb), which Yosys's legacy read_verilog -sv frontend cannot
+#   parse reliably. read_slang is a full SV-2017 frontend and handles both
+#   the plain-Verilog majority and the one SV file uniformly in a single
+#   pass, preserving the fabric's module hierarchy (grid_clb / cbx_ / cby_ /
+#   sb_ / logical_tile_* / primitives) rather than flattening it.
+#
+# MEMORY WARNING: reading fpga_top.v alone has been observed to reach
+# ~25GB RSS during slang parsing/elaboration on this 30GB machine. Run
+# under a memory watchdog (see conversation) rather than unattended.
+#
+# INVOCATION:
+#   cd ~/RiscV-Backend-Show-Case-/working_cores/FPGA && \
+#   ~/RiscV-Backend-Show-Case-/tools/yosys-slang/bin/yosys \
+#     -m ~/RiscV-Backend-Show-Case-/tools/yosys-slang/share/yosys/plugins/slang.so \
+#     -l ~/RiscV-Backend-Show-Case-/scripts/yosys/fpga_fabric/yosys_elaborate_fpga_fabric.log \
+#     ~/RiscV-Backend-Show-Case-/scripts/yosys/fpga_fabric/elaborate_fpga_fabric.ys
+# =============================================================================
+
+log ==> [1/3] Reading fabric RTL via yosys-slang (filelist-driven, preserves hierarchy)
+read_slang SRC/fabric_netlists_local.v --top fpga_top
+
+log ==> [2/3] Hierarchy check (no flattening -- keep tile/switchbox structure intact)
+hierarchy -check
+
+log ==> [3/3] RTL-level module/cell/instance counts (no liberty mapping yet)
+stat

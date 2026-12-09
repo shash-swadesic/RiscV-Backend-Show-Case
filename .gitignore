@@ -19,3 +19,13 @@ tempus_reports_*/
 # OS/editor cruft
 .DS_Store
 *.swp
+
+# Kept out of the repo (regenerate locally)
+tools/
+*.cmd
+*.cmd1
+*.log1
+*.logv
+*.bak
+.pbs_*/
+.rs_*.tstamp

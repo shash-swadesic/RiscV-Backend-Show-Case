@@ -1,12 +1,12 @@
 # =============================================================
 # dc_synth.tcl - Synopsys Design Compiler synthesis
 # Usage:
-#   dc_shell-xg-t -f dc_synth.tcl -x "set CORE single_cycle"
-#   (CORE = single_cycle | three_stage | five_stage)
+#   dc_shell-xg-t -f dc_synth.tcl -x "set CORE single_cycle_core"
+#   (CORE = single_cycle_core | 5stage_pipeline_core | cv32e40p_core)
 # =============================================================
 
-if {![info exists CORE]} { set CORE "single_cycle" }
-source ../config/config_${CORE}.tcl
+if {![info exists CORE]} { set CORE "single_cycle_core" }
+source ../${CORE}/config.tcl
 
 set PDK_DIR       "../../asap7_pdk"
 set REPORT_DIR    "./reports_${CORE}"
@@ -29,7 +29,7 @@ set_app_var alib_library_analysis_path "./alib_${CORE}"
 
 # --- Read RTL ---
 define_design_lib WORK -path ./WORK_${CORE}
-analyze -format verilog $RTL_FILES -lib WORK
+analyze -format sverilog $RTL_FILES -lib WORK
 elaborate $DESIGN_NAME -lib WORK
 current_design $DESIGN_NAME
 link

@@ -1,0 +1,105 @@
+# =============================================================================
+# synth_core_with_mem_4kb_combined.ys
+# Design : riscv_core_with_mem  (working_cores/single_cycle_core/) -- single
+#          combined run (no blackbox/decomposition), memory at 4KB IM + 4KB DM
+#          instead of 16KB, to test whether the ABC slowness seen at 16KB
+#          (see synth_core_with_mem.ys header) is purely a function of memory
+#          size. instruction_mem.sv/data_mem.sv were temporarily resized to
+#          4KB (1024 x 32-bit word array) for this run.
+# PDK    : ASAP7 7nm, RVT, TT corner, NLDM
+# Tool   : Yosys >= 0.27
+# INVOCATION: cd ~/RiscV-Backend-Show-Case- && yosys -l scripts/yosys/single_cycle_core/yosys_synth_core_with_mem_4kb.log scripts/yosys/single_cycle_core/synth_core_with_mem_4kb_combined.ys
+# =============================================================================
+
+exec -- mkdir -p netlist reports
+
+log ==> [1/8] Reading ASAP7 RVT TT liberty files
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+
+log ==> [2/8] Reading RTL (riscv_core_with_mem hierarchy)
+read_verilog -sv -DSYNTHESIS \
+    working_cores/single_cycle_core/adder.sv \
+    working_cores/single_cycle_core/mux21.sv \
+    working_cores/single_cycle_core/mux31.sv \
+    working_cores/single_cycle_core/program_counter.sv \
+    working_cores/single_cycle_core/pc_cntrl.sv \
+    working_cores/single_cycle_core/if_stage.sv \
+    working_cores/single_cycle_core/decoder.sv \
+    working_cores/single_cycle_core/imm_generator.sv \
+    working_cores/single_cycle_core/reg_file.sv \
+    working_cores/single_cycle_core/main_control.sv \
+    working_cores/single_cycle_core/id_stage.sv \
+    working_cores/single_cycle_core/and_gate.sv \
+    working_cores/single_cycle_core/if_adder.sv \
+    working_cores/single_cycle_core/alu.sv \
+    working_cores/single_cycle_core/alu_control.sv \
+    working_cores/single_cycle_core/execution.sv \
+    working_cores/single_cycle_core/control_gen.sv \
+    working_cores/single_cycle_core/wb_stage.sv \
+    working_cores/single_cycle_core/single_cycle_riscV.sv \
+    working_cores/single_cycle_core/rst_sync.sv \
+    working_cores/single_cycle_core/instruction_mem.sv \
+    working_cores/single_cycle_core/data_mem.sv \
+    working_cores/single_cycle_core/memory_interface.sv \
+    working_cores/single_cycle_core/riscv_core_with_mem.sv
+
+log ==> [3/8] Elaborating riscv_core_with_mem
+hierarchy -check -top riscv_core_with_mem
+proc
+opt_expr
+opt_clean
+check
+flatten
+opt -purge
+
+log ==> [4/8] Datapath / FSM / memory optimization
+fsm
+opt
+wreduce
+peepopt
+opt_clean
+alumacc
+share
+opt
+memory -nomap
+opt_clean
+memory_map
+opt -full
+techmap
+opt -fast
+
+log ==> [5/8] Sequential mapping (dfflibmap)
+dfflibmap -liberty asap7_pdk/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+opt
+
+log ==> [6/8] Combinational mapping (ABC, hand-verified genlib)
+abc -genlib scripts/yosys/asap7_min.genlib \
+    -script scripts/yosys/abc_asap7.script \
+    -constr scripts/yosys/abc_asap7.constr
+
+log ==> [7/8] Legalizing netlist
+setundef -zero
+opt_clean -purge
+hilomap -hicell TIEHIx1_ASAP7_75t_R H \
+        -locell TIELOx1_ASAP7_75t_R L
+splitnets -ports -driver
+opt_clean -purge
+tee -o reports/single_cycle_core/core_with_mem_4kb_check.rpt check -mapped
+
+log ==> [8/8] Reports and netlist export
+tee -o reports/single_cycle_core/core_with_mem_4kb_synth_area.rpt stat \
+    -liberty asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib \
+    -liberty asap7_pdk/lib/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib \
+    -liberty asap7_pdk/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib \
+    -liberty asap7_pdk/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib \
+    -liberty asap7_pdk/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+
+write_verilog -noattr -noexpr -nohex -nodec netlist/single_cycle_core/core_with_mem_4kb_mapped.v
+write_blif netlist/single_cycle_core/core_with_mem_4kb.blif
+write_json netlist/single_cycle_core/core_with_mem_4kb.json
+
+log ==> [DONE] netlist/single_cycle_core/core_with_mem_4kb_mapped.v + reports/ written

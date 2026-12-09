@@ -1,0 +1,98 @@
+# =============================================================================
+# synth_5stage.ys
+# Design : five_stage_top  (rtl/five_stage + rtl/common)
+# PDK    : ASAP7 7nm, RVT, TT corner, NLDM
+# Tool   : Yosys >= 0.27
+# INVOCATION: cd ~/RiscV-Backend-Show-Case- && yosys -l scripts/yosys/5stage_pipeline_core/yosys_synth.log scripts/yosys/5stage_pipeline_core/synth_5stage.ys
+# =============================================================================
+
+exec -- mkdir -p netlist reports
+
+log ==> [1/8] Reading ASAP7 RVT TT liberty files
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+
+log ==> [2/8] Reading RTL
+read_verilog -sv -I rtl/common -DSYNTHESIS \
+    rtl/common/alu.v \
+    rtl/common/control_unit.v \
+    rtl/common/imm_gen.v \
+    rtl/common/regfile.v
+
+read_verilog -sv -I rtl/common -DSYNTHESIS \
+    rtl/five_stage/five_stage_core.v \
+    rtl/five_stage/five_stage_top.v
+
+log ==> [3/8] Elaborating five_stage_top
+hierarchy -check -top five_stage_top
+proc
+opt_expr
+opt_clean
+check
+flatten
+opt -purge
+
+log ==> [4/8] Datapath / FSM / memory optimization
+fsm
+opt
+wreduce
+peepopt
+opt_clean
+alumacc
+share
+opt
+memory -nomap
+opt_clean
+memory_map
+opt -full
+techmap
+opt -fast
+
+log ==> [5/8] Sequential mapping (dfflibmap)
+dfflibmap -liberty asap7_pdk/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+opt
+
+log ==> [6/8] Combinational mapping (ABC, hand-verified genlib)
+# ABC's liberty->genlib auto-converter cannot parse ASAP7's pin-function
+# syntax correctly for basic gates (confirmed across 3 different attempts:
+# -D/-constr, -script+map, and abc9 -- all failed at the liberty-parsing
+# layer or don't support liberty in this Yosys build). This genlib was
+# hand-built from the REAL asap7 liberty cell data (verified area + function
+# via leakage_power 'when' conditions), bypassing ABC's broken parser
+# entirely. Real area/timing for the final report still comes from
+# `stat -liberty` on the actual .lib files later in this script -- this
+# genlib only steers ABC's internal mapping decisions.
+abc -genlib scripts/yosys/asap7_min.genlib \
+    -script scripts/yosys/abc_asap7.script \
+    -constr scripts/yosys/abc_asap7.constr
+
+log ==> [7/8] Legalizing netlist
+setundef -zero
+opt_clean -purge
+hilomap -hicell TIEHIx1_ASAP7_75t_R H \
+        -locell TIELOx1_ASAP7_75t_R L
+splitnets -ports -driver
+opt_clean -purge
+tee -o reports/5stage_pipeline_core/five_stage_check.rpt check -assert -mapped
+
+log ==> [8/8] Reports and netlist export
+tee -o reports/5stage_pipeline_core/five_stage_synth_area.rpt stat \
+    -liberty asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib \
+    -liberty asap7_pdk/lib/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib \
+    -liberty asap7_pdk/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib \
+    -liberty asap7_pdk/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib \
+    -liberty asap7_pdk/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+
+tee -o reports/5stage_pipeline_core/five_stage_ltp.rpt ltp -noff
+stat -liberty asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib
+
+write_verilog -noattr -noexpr -nohex -nodec netlist/5stage_pipeline_core/five_stage_top_mapped.v
+write_blif netlist/5stage_pipeline_core/five_stage_top.blif
+write_json netlist/5stage_pipeline_core/five_stage_top.json
+write_verilog -noattr -noexpr -nohex -nodec five_stage_top_mapped.v
+write_blif five_stage_top.blif
+
+log ==> [DONE] netlist/5stage_pipeline_core/five_stage_top_mapped.v + reports/ written

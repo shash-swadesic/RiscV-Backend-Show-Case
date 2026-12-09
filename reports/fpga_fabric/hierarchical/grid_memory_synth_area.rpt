@@ -1,0 +1,119 @@
+
+121. Printing statistics.
+
+=== direct_interc ===
+
+   Number of wires:                  2
+   Number of wire bits:              2
+   Number of public wires:           2
+   Number of public wire bits:       2
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== dpram_1024x18 ===
+
+   Number of wires:                  7
+   Number of wire bits:             59
+   Number of public wires:           7
+   Number of public wire bits:      59
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     dpram_1024x18_core              1
+
+   Area for cell type \dpram_1024x18_core is unknown!
+
+=== dpram_1024x18_core ===
+
+   Number of wires:             105636
+   Number of wire bits:         105671
+   Number of public wires:          25
+   Number of public wire bits:      60
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:             105629
+     AND2x2_ASAP7_75t_R            272
+     AOI21x1_ASAP7_75t_R         33822
+     DFFHQNx1_ASAP7_75t_R        18450
+     INVx1_ASAP7_75t_R            9250
+     NAND2x1_ASAP7_75t_R          3331
+     NOR2x1_ASAP7_75t_R          27828
+     OR2x2_ASAP7_75t_R           12676
+
+   Chip area for module '\dpram_1024x18_core': 13588.093440
+
+=== grid_memory ===
+
+   Number of wires:                 60
+   Number of wire bits:             60
+   Number of public wires:          60
+   Number of public wire bits:      60
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     logical_tile_memory_mode_memory_      1
+
+   Area for cell type \logical_tile_memory_mode_memory_ is unknown!
+
+=== logical_tile_memory_mode_mem_1024x18_dp__mem_1024x18_dp ===
+
+   Number of wires:                  8
+   Number of wire bits:             60
+   Number of public wires:           8
+   Number of public wire bits:      60
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     dpram_1024x18                   1
+
+   Area for cell type \dpram_1024x18 is unknown!
+
+=== logical_tile_memory_mode_memory_ ===
+
+   Number of wires:                 67
+   Number of wire bits:            119
+   Number of public wires:          67
+   Number of public wire bits:     119
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 60
+     direct_interc                  59
+     logical_tile_memory_mode_mem_1024x18_dp__mem_1024x18_dp      1
+
+   Area for cell type \direct_interc is unknown!
+   Area for cell type \logical_tile_memory_mode_mem_1024x18_dp__mem_1024x18_dp is unknown!
+
+=== design hierarchy ===
+
+   grid_memory                       1
+     logical_tile_memory_mode_memory_      1
+       direct_interc                59
+       logical_tile_memory_mode_mem_1024x18_dp__mem_1024x18_dp      1
+         dpram_1024x18               1
+           dpram_1024x18_core        1
+
+   Number of wires:             105896
+   Number of wire bits:         106087
+   Number of public wires:         285
+   Number of public wire bits:     476
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:             105629
+     AND2x2_ASAP7_75t_R            272
+     AOI21x1_ASAP7_75t_R         33822
+     DFFHQNx1_ASAP7_75t_R        18450
+     INVx1_ASAP7_75t_R            9250
+     NAND2x1_ASAP7_75t_R          3331
+     NOR2x1_ASAP7_75t_R          27828
+     OR2x2_ASAP7_75t_R           12676
+
+   Chip area for top module '\grid_memory': 13588.093440
+

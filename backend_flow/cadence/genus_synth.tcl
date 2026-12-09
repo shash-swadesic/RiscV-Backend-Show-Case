@@ -2,12 +2,12 @@
 # genus_synth.tcl - Cadence Genus synthesis
 # Usage:
 #   genus -batch -files genus_synth.tcl -legacy_ui \
-#         -restore /dev/null -exec "set CORE single_cycle"
+#         -restore /dev/null -exec "set CORE single_cycle_core"
 #   (or set CORE interactively before sourcing)
 # =============================================================
 
-if {![info exists CORE]} { set CORE "single_cycle" }
-source ../config/config_${CORE}.tcl
+if {![info exists CORE]} { set CORE "single_cycle_core" }
+source ../${CORE}/config.tcl
 
 set PDK_DIR    "../../asap7_pdk"
 set REPORT_DIR "./genus_reports_${CORE}"

@@ -1,0 +1,382 @@
+
+121. Printing statistics.
+
+=== DFFR ===
+
+   Number of wires:                  7
+   Number of wire bits:              7
+   Number of public wires:           5
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  4
+     DFFASRHQNx1_ASAP7_75t_R         1
+     INVx1_ASAP7_75t_R               2
+     TIEHIx1_ASAP7_75t_R             1
+
+   Chip area for module '\DFFR': 0.510300
+
+=== INVTX1 ===
+
+   Number of wires:                  2
+   Number of wire bits:              2
+   Number of public wires:           2
+   Number of public wire bits:       2
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     INVx1_ASAP7_75t_R               1
+
+   Chip area for module '\INVTX1': 0.043740
+
+=== TGATE ===
+
+   Number of wires:                  4
+   Number of wire bits:              4
+   Number of public wires:           4
+   Number of public wire bits:       4
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== const1 ===
+
+   Number of wires:                  1
+   Number of wire bits:              1
+   Number of public wires:           1
+   Number of public wire bits:       1
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     TIEHIx1_ASAP7_75t_R             1
+
+   Chip area for module '\const1': 0.043740
+
+=== mux_2level_tapbuf_basis_input2_mem2 ===
+
+   Number of wires:                  4
+   Number of wire bits:              7
+   Number of public wires:           4
+   Number of public wire bits:       7
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  2
+     TGATE                           2
+
+   Area for cell type \TGATE is unknown!
+
+=== mux_2level_tapbuf_basis_input3_mem3 ===
+
+   Number of wires:                  4
+   Number of wire bits:             10
+   Number of public wires:           4
+   Number of public wire bits:      10
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  3
+     TGATE                           3
+
+   Area for cell type \TGATE is unknown!
+
+=== mux_2level_tapbuf_basis_input4_mem4 ===
+
+   Number of wires:                  4
+   Number of wire bits:             13
+   Number of public wires:           4
+   Number of public wire bits:      13
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  4
+     TGATE                           4
+
+   Area for cell type \TGATE is unknown!
+
+=== mux_2level_tapbuf_size4 ===
+
+   Number of wires:                 11
+   Number of wire bits:             24
+   Number of public wires:          11
+   Number of public wire bits:      24
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  8
+     INVTX1                          4
+     const1                          1
+     mux_2level_tapbuf_basis_input3_mem3      2
+     tap_buf4                        1
+
+   Area for cell type \const1 is unknown!
+   Area for cell type \INVTX1 is unknown!
+   Area for cell type \tap_buf4 is unknown!
+   Area for cell type \mux_2level_tapbuf_basis_input3_mem3 is unknown!
+
+=== mux_2level_tapbuf_size4_mem ===
+
+   Number of wires:                 16
+   Number of wire bits:             16
+   Number of public wires:          16
+   Number of public wire bits:      16
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  6
+     DFFR                            6
+
+   Area for cell type \DFFR is unknown!
+
+=== mux_2level_tapbuf_size5 ===
+
+   Number of wires:                 13
+   Number of wire bits:             27
+   Number of public wires:          13
+   Number of public wire bits:      27
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 10
+     INVTX1                          5
+     const1                          1
+     mux_2level_tapbuf_basis_input2_mem2      1
+     mux_2level_tapbuf_basis_input3_mem3      2
+     tap_buf4                        1
+
+   Area for cell type \const1 is unknown!
+   Area for cell type \INVTX1 is unknown!
+   Area for cell type \tap_buf4 is unknown!
+   Area for cell type \mux_2level_tapbuf_basis_input2_mem2 is unknown!
+   Area for cell type \mux_2level_tapbuf_basis_input3_mem3 is unknown!
+
+=== mux_2level_tapbuf_size5_mem ===
+
+   Number of wires:                 16
+   Number of wire bits:             16
+   Number of public wires:          16
+   Number of public wire bits:      16
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  6
+     DFFR                            6
+
+   Area for cell type \DFFR is unknown!
+
+=== mux_2level_tapbuf_size7 ===
+
+   Number of wires:                 16
+   Number of wire bits:             32
+   Number of public wires:          16
+   Number of public wire bits:      32
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 13
+     INVTX1                          7
+     const1                          1
+     mux_2level_tapbuf_basis_input2_mem2      1
+     mux_2level_tapbuf_basis_input3_mem3      3
+     tap_buf4                        1
+
+   Area for cell type \const1 is unknown!
+   Area for cell type \INVTX1 is unknown!
+   Area for cell type \tap_buf4 is unknown!
+   Area for cell type \mux_2level_tapbuf_basis_input2_mem2 is unknown!
+   Area for cell type \mux_2level_tapbuf_basis_input3_mem3 is unknown!
+
+=== mux_2level_tapbuf_size7_mem ===
+
+   Number of wires:                 16
+   Number of wire bits:             16
+   Number of public wires:          16
+   Number of public wire bits:      16
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  6
+     DFFR                            6
+
+   Area for cell type \DFFR is unknown!
+
+=== mux_2level_tapbuf_size8 ===
+
+   Number of wires:                 17
+   Number of wire bits:             34
+   Number of public wires:          17
+   Number of public wire bits:      34
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 14
+     INVTX1                          8
+     const1                          1
+     mux_2level_tapbuf_basis_input3_mem3      4
+     tap_buf4                        1
+
+   Area for cell type \const1 is unknown!
+   Area for cell type \INVTX1 is unknown!
+   Area for cell type \tap_buf4 is unknown!
+   Area for cell type \mux_2level_tapbuf_basis_input3_mem3 is unknown!
+
+=== mux_2level_tapbuf_size8_mem ===
+
+   Number of wires:                 16
+   Number of wire bits:             16
+   Number of public wires:          16
+   Number of public wire bits:      16
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  6
+     DFFR                            6
+
+   Area for cell type \DFFR is unknown!
+
+=== mux_2level_tapbuf_size9 ===
+
+   Number of wires:                 17
+   Number of wire bits:             39
+   Number of public wires:          17
+   Number of public wire bits:      39
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 14
+     INVTX1                          9
+     const1                          1
+     mux_2level_tapbuf_basis_input4_mem4      3
+     tap_buf4                        1
+
+   Area for cell type \const1 is unknown!
+   Area for cell type \INVTX1 is unknown!
+   Area for cell type \tap_buf4 is unknown!
+   Area for cell type \mux_2level_tapbuf_basis_input4_mem4 is unknown!
+
+=== mux_2level_tapbuf_size9_mem ===
+
+   Number of wires:                 20
+   Number of wire bits:             20
+   Number of public wires:          20
+   Number of public wire bits:      20
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  8
+     DFFR                            8
+
+   Area for cell type \DFFR is unknown!
+
+=== sb_250__1_ ===
+
+   Number of wires:                292
+   Number of wire bits:           1102
+   Number of public wires:         292
+   Number of public wire bits:    1102
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                100
+     mux_2level_tapbuf_size4        18
+     mux_2level_tapbuf_size4_mem     18
+     mux_2level_tapbuf_size5         7
+     mux_2level_tapbuf_size5_mem      7
+     mux_2level_tapbuf_size7        12
+     mux_2level_tapbuf_size7_mem     12
+     mux_2level_tapbuf_size8        10
+     mux_2level_tapbuf_size8_mem     10
+     mux_2level_tapbuf_size9         3
+     mux_2level_tapbuf_size9_mem      3
+
+   Area for cell type \mux_2level_tapbuf_size9 is unknown!
+   Area for cell type \mux_2level_tapbuf_size9_mem is unknown!
+   Area for cell type \mux_2level_tapbuf_size8 is unknown!
+   Area for cell type \mux_2level_tapbuf_size8_mem is unknown!
+   Area for cell type \mux_2level_tapbuf_size5 is unknown!
+   Area for cell type \mux_2level_tapbuf_size5_mem is unknown!
+   Area for cell type \mux_2level_tapbuf_size4 is unknown!
+   Area for cell type \mux_2level_tapbuf_size4_mem is unknown!
+   Area for cell type \mux_2level_tapbuf_size7 is unknown!
+   Area for cell type \mux_2level_tapbuf_size7_mem is unknown!
+
+=== tap_buf4 ===
+
+   Number of wires:                  2
+   Number of wire bits:              2
+   Number of public wires:           2
+   Number of public wire bits:       2
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     INVx1_ASAP7_75t_R               1
+
+   Chip area for module '\tap_buf4': 0.043740
+
+=== design hierarchy ===
+
+   sb_250__1_                        1
+     mux_2level_tapbuf_size4        18
+       INVTX1                        4
+       const1                        1
+       mux_2level_tapbuf_basis_input3_mem3      2
+         TGATE                       3
+       tap_buf4                      1
+     mux_2level_tapbuf_size4_mem     18
+       DFFR                          6
+     mux_2level_tapbuf_size5         7
+       INVTX1                        5
+       const1                        1
+       mux_2level_tapbuf_basis_input2_mem2      1
+         TGATE                       2
+       mux_2level_tapbuf_basis_input3_mem3      2
+         TGATE                       3
+       tap_buf4                      1
+     mux_2level_tapbuf_size5_mem      7
+       DFFR                          6
+     mux_2level_tapbuf_size7        12
+       INVTX1                        7
+       const1                        1
+       mux_2level_tapbuf_basis_input2_mem2      1
+         TGATE                       2
+       mux_2level_tapbuf_basis_input3_mem3      3
+         TGATE                       3
+       tap_buf4                      1
+     mux_2level_tapbuf_size7_mem     12
+       DFFR                          6
+     mux_2level_tapbuf_size8        10
+       INVTX1                        8
+       const1                        1
+       mux_2level_tapbuf_basis_input3_mem3      4
+         TGATE                       3
+       tap_buf4                      1
+     mux_2level_tapbuf_size8_mem     10
+       DFFR                          6
+     mux_2level_tapbuf_size9         3
+       INVTX1                        9
+       const1                        1
+       mux_2level_tapbuf_basis_input4_mem4      3
+         TGATE                       4
+       tap_buf4                      1
+     mux_2level_tapbuf_size9_mem      3
+       DFFR                          8
+
+   Number of wires:               7118
+   Number of wire bits:           9582
+   Number of public wires:        6506
+   Number of public wire bits:    8970
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1622
+     DFFASRHQNx1_ASAP7_75t_R       306
+     INVx1_ASAP7_75t_R             960
+     TIEHIx1_ASAP7_75t_R           356
+
+   Chip area for top module '\sb_250__1_': 173.560320
+

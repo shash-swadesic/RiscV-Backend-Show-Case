@@ -1,0 +1,126 @@
+# =============================================================================
+# synth_5stage_pipeline_core.ys
+# Design : risc_top  (working_cores/5stage_pipeline_core/rtl -- classic 5-stage RV32I
+#          pipeline: IF/ID/EX/MA/WB stages + hazard unit, no peripherals)
+# PDK    : ASAP7 7nm, RVT, TT corner, NLDM
+# Tool   : Yosys >= 0.27 (plain read_verilog -sv -- every file here is
+#          Verilog-2001/2005 with a couple of SV `endmodule : name` tags,
+#          no SystemVerilog-only constructs, so the legacy frontend that
+#          synth_5stage.ys already uses is sufficient; no yosys-slang needed)
+# NOTE: named after the source folder (working_cores/5stage_pipeline_core/), not the
+#       synth_5stage.ys script above -- that one is a DIFFERENT design
+#       (rtl/five_stage/five_stage_top.v). Don't confuse the two.
+# INVOCATION: cd ~/RiscV-Backend-Show-Case- && yosys -l scripts/yosys/5stage_pipeline_core/yosys_synth_5stage_pipeline_core.log scripts/yosys/5stage_pipeline_core/synth_5stage_pipeline_core.ys
+# =============================================================================
+
+exec -- mkdir -p netlist reports
+
+log ==> [1/8] Reading ASAP7 RVT TT liberty files
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib
+read_liberty -lib asap7_pdk/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+
+log ==> [2/8] Reading RTL (risc_top hierarchy)
+# defines.vh FIRST -- control.v/alu_control.v/imm_gen.v/alu.v/load_store_unit.v
+# use its `OPCODE_*/`ALU_*/`ALUOP_* macros directly without a local
+# `include (the `include lines in those files are commented out), relying
+# on the macros already being visible from an earlier file in the same
+# compile, same as the Makefile's SRC ordering (SRC6 := defines.vh is
+# listed before every module that needs it).
+read_verilog -sv -DSYNTHESIS \
+    working_cores/5stage_pipeline_core/rtl/include/defines.vh \
+    working_cores/5stage_pipeline_core/rtl/IF/pc.v \
+    working_cores/5stage_pipeline_core/rtl/IF/adder.v \
+    working_cores/5stage_pipeline_core/rtl/IF/mux.v \
+    working_cores/5stage_pipeline_core/rtl/IF/instruction_memory.v \
+    working_cores/5stage_pipeline_core/rtl/IF/IF_ID.v \
+    working_cores/5stage_pipeline_core/rtl/ID/control.v \
+    working_cores/5stage_pipeline_core/rtl/ID/control_mux.v \
+    working_cores/5stage_pipeline_core/rtl/ID/imm_gen.v \
+    working_cores/5stage_pipeline_core/rtl/ID/reg_file.v \
+    working_cores/5stage_pipeline_core/rtl/ID/ID_EX.v \
+    working_cores/5stage_pipeline_core/rtl/EX/alu.v \
+    working_cores/5stage_pipeline_core/rtl/EX/alu_control.v \
+    working_cores/5stage_pipeline_core/rtl/EX/branch_decision.v \
+    working_cores/5stage_pipeline_core/rtl/EX/forwading.v \
+    working_cores/5stage_pipeline_core/rtl/EX/muxSrc1.v \
+    working_cores/5stage_pipeline_core/rtl/EX/muxSrc2.v \
+    working_cores/5stage_pipeline_core/rtl/EX/muxSrcImm.v \
+    working_cores/5stage_pipeline_core/rtl/EX/muxSrcPc.v \
+    working_cores/5stage_pipeline_core/rtl/EX/mux_jalr.v \
+    working_cores/5stage_pipeline_core/rtl/EX/pc_offset.v \
+    working_cores/5stage_pipeline_core/rtl/EX/EX_MEM.v \
+    working_cores/5stage_pipeline_core/rtl/MA/load_store_unit.v \
+    working_cores/5stage_pipeline_core/rtl/MA/data_memory.v \
+    working_cores/5stage_pipeline_core/rtl/MA/MEM_WB.v \
+    working_cores/5stage_pipeline_core/rtl/WB/mux_wb.v \
+    working_cores/5stage_pipeline_core/rtl/hazard_unit/hazard_detection.v \
+    working_cores/5stage_pipeline_core/rtl/top/risc_top.v
+
+log ==> [3/8] Elaborating risc_top
+hierarchy -check -top risc_top
+proc
+opt_expr
+opt_clean
+check
+flatten
+opt -purge
+
+log ==> [4/8] Datapath / FSM / memory optimization
+fsm
+opt
+wreduce
+peepopt
+opt_clean
+alumacc
+share
+opt
+memory -nomap
+opt_clean
+memory_map
+opt -full
+techmap
+opt -fast
+
+log ==> [5/8] Sequential mapping (dfflibmap)
+dfflibmap -liberty asap7_pdk/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+opt
+
+log ==> [6/8] Combinational mapping (ABC, hand-verified genlib)
+# Same genlib/ABC-script rationale and files as synth_5stage.ys /
+# synth_core_with_mem.ys / synth_cv32e40p_with_mem.ys -- ABC's
+# liberty->genlib auto-converter cannot parse ASAP7's pin-function syntax,
+# so we steer mapping with the hand-built genlib (base 2-input gates plus
+# a verified AOI21 compound gate); real area/timing still comes from
+# `stat -liberty` below.
+abc -genlib scripts/yosys/asap7_min.genlib \
+    -script scripts/yosys/abc_asap7.script \
+    -constr scripts/yosys/abc_asap7.constr
+
+log ==> [7/8] Legalizing netlist
+setundef -zero
+opt_clean -purge
+hilomap -hicell TIEHIx1_ASAP7_75t_R H \
+        -locell TIELOx1_ASAP7_75t_R L
+splitnets -ports -driver
+opt_clean -purge
+tee -o reports/5stage_pipeline_core/5stage_pipeline_core_check.rpt check -assert -mapped
+
+log ==> [8/8] Reports and netlist export
+tee -o reports/5stage_pipeline_core/5stage_pipeline_core_synth_area.rpt stat \
+    -liberty asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib \
+    -liberty asap7_pdk/lib/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib \
+    -liberty asap7_pdk/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib \
+    -liberty asap7_pdk/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib \
+    -liberty asap7_pdk/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+
+tee -o reports/5stage_pipeline_core/5stage_pipeline_core_ltp.rpt ltp -noff
+stat -liberty asap7_pdk/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib
+
+write_verilog -noattr -noexpr -nohex -nodec netlist/5stage_pipeline_core/5stage_pipeline_core_mapped.v
+write_blif netlist/5stage_pipeline_core/5stage_pipeline_core.blif
+write_json netlist/5stage_pipeline_core/5stage_pipeline_core.json
+
+log ==> [DONE] netlist/5stage_pipeline_core/5stage_pipeline_core_mapped.v + reports/ written

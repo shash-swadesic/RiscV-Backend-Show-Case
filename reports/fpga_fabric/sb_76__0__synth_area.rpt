@@ -1,0 +1,20 @@
+
+122. Printing statistics.
+
+=== sb_76__0_ ===
+
+   Number of wires:               2900
+   Number of wire bits:           3494
+   Number of public wires:        1003
+   Number of public wire bits:    1597
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2995
+     DFFASRHQNx1_ASAP7_75t_R       948
+     INVx1_ASAP7_75t_R             949
+     TIEHIx1_ASAP7_75t_R           948
+     TIELOx1_ASAP7_75t_R           150
+
+   Chip area for module '\sb_76__0_': 448.903620
+

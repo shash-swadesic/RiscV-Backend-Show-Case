@@ -2,11 +2,11 @@
 # fc_synth.tcl - Synopsys Fusion Compiler (RTL-to-GDSII, single
 # concurrent engine - this is your "FC converges" reference flow)
 # Usage:
-#   fc_shell -f fc_synth.tcl -x "set CORE single_cycle"
+#   fc_shell -f fc_synth.tcl -x "set CORE single_cycle_core"
 # =============================================================
 
-if {![info exists CORE]} { set CORE "single_cycle" }
-source ../config/config_${CORE}.tcl
+if {![info exists CORE]} { set CORE "single_cycle_core" }
+source ../${CORE}/config.tcl
 
 set PDK_DIR    "../../asap7_pdk"
 set OUT_DIR    "./fc_outputs_${CORE}"

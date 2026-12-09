@@ -1,0 +1,125 @@
+
+121. Printing statistics.
+
+=== DFFR ===
+
+   Number of wires:                  7
+   Number of wire bits:              7
+   Number of public wires:           5
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  4
+     DFFASRHQNx1_ASAP7_75t_R         1
+     INVx1_ASAP7_75t_R               2
+     TIEHIx1_ASAP7_75t_R             1
+
+   Chip area for module '\DFFR': 0.510300
+
+=== GPIO ===
+
+   Number of wires:                  4
+   Number of wire bits:              4
+   Number of public wires:           4
+   Number of public wire bits:       4
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== GPIO_DFFR_mem ===
+
+   Number of wires:                  6
+   Number of wire bits:              6
+   Number of public wires:           6
+   Number of public wire bits:       6
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     DFFR                            1
+
+   Area for cell type \DFFR is unknown!
+
+=== direct_interc ===
+
+   Number of wires:                  2
+   Number of wire bits:              2
+   Number of public wires:           2
+   Number of public wire bits:       2
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== grid_io_top ===
+
+   Number of wires:                 35
+   Number of wire bits:             35
+   Number of public wires:          35
+   Number of public wire bits:      35
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  8
+     logical_tile_io_mode_io_        8
+
+   Area for cell type \logical_tile_io_mode_io_ is unknown!
+
+=== logical_tile_io_mode_io_ ===
+
+   Number of wires:                  9
+   Number of wire bits:              9
+   Number of public wires:           9
+   Number of public wire bits:       9
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  3
+     direct_interc                   2
+     logical_tile_io_mode_physical__iopad      1
+
+   Area for cell type \direct_interc is unknown!
+   Area for cell type \logical_tile_io_mode_physical__iopad is unknown!
+
+=== logical_tile_io_mode_physical__iopad ===
+
+   Number of wires:                  9
+   Number of wire bits:              9
+   Number of public wires:           9
+   Number of public wire bits:       9
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  2
+     GPIO                            1
+     GPIO_DFFR_mem                   1
+
+   Area for cell type \GPIO is unknown!
+   Area for cell type \GPIO_DFFR_mem is unknown!
+
+=== design hierarchy ===
+
+   grid_io_top                       1
+     logical_tile_io_mode_io_        8
+       direct_interc                 2
+       logical_tile_io_mode_physical__iopad      1
+         GPIO                        1
+         GPIO_DFFR_mem               1
+           DFFR                      1
+
+   Number of wires:                347
+   Number of wire bits:            347
+   Number of public wires:         331
+   Number of public wire bits:     331
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 32
+     DFFASRHQNx1_ASAP7_75t_R         8
+     INVx1_ASAP7_75t_R              16
+     TIEHIx1_ASAP7_75t_R             8
+
+   Chip area for top module '\grid_io_top': 4.082400
+

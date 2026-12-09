@@ -1,0 +1,20 @@
+
+122. Printing statistics.
+
+=== cby_1__1_ ===
+
+   Number of wires:                489
+   Number of wire bits:            885
+   Number of public wires:         176
+   Number of public wire bits:     572
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                482
+     DFFASRHQNx1_ASAP7_75t_R       156
+     INVx1_ASAP7_75t_R             157
+     TIEHIx1_ASAP7_75t_R           156
+     TIELOx1_ASAP7_75t_R            13
+
+   Chip area for module '\cby_1__1_': 73.395720
+

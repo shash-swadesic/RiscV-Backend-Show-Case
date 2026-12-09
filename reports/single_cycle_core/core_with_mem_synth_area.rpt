@@ -1,0 +1,30 @@
+
+61. Printing statistics.
+
+=== riscv_core_with_mem ===
+
+   Number of wires:              11962
+   Number of wire bits:          12055
+   Number of public wires:         142
+   Number of public wire bits:     235
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              11958
+     AND2x2_ASAP7_75t_R           2292
+     AOI21x1_ASAP7_75t_R          1907
+     DFFASRHQNx1_ASAP7_75t_R      1026
+     INVx1_ASAP7_75t_R            1172
+     NAND2x1_ASAP7_75t_R           991
+     NOR2x1_ASAP7_75t_R           1228
+     OR2x2_ASAP7_75t_R            2311
+     TIEHIx1_ASAP7_75t_R          1026
+     TIELOx1_ASAP7_75t_R             3
+     data_mem                        1
+     instruction_mem                 1
+
+   Area for cell type \instruction_mem is unknown!
+   Area for cell type \data_mem is unknown!
+
+   Chip area for module '\riscv_core_with_mem': 1304.428860
+

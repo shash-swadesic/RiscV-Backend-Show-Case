@@ -1,0 +1,20 @@
+
+122. Printing statistics.
+
+=== sb_4__0_ ===
+
+   Number of wires:               1795
+   Number of wire bits:           2389
+   Number of public wires:         626
+   Number of public wire bits:    1220
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1899
+     DFFASRHQNx1_ASAP7_75t_R       584
+     INVx1_ASAP7_75t_R             585
+     TIEHIx1_ASAP7_75t_R           584
+     TIELOx1_ASAP7_75t_R           146
+
+   Chip area for module '\sb_4__0_': 278.900820
+

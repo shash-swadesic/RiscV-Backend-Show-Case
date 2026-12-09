@@ -1,0 +1,107 @@
+//-------------------------------------------
+//	FPGA Synthesizable Verilog Netlist
+//	Description: Fabric Netlist Summary
+//	Author: Xifan TANG
+//	Organization: University of Utah
+//	Date: Tue Aug 18 10:46:50 2026
+//-------------------------------------------
+// ------ Include defines: preproc flags -----
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/fpga_defines.v"
+
+// ------ Include user-defined netlists -----
+`include "$WORKAREA/openfpga_flow/openfpga_cell_library/verilog/dff.v"
+`include "$WORKAREA/openfpga_flow/openfpga_cell_library/verilog/gpio.v"
+`include "$WORKAREA/openfpga_flow/openfpga_cell_library/verilog/adder.v"
+`include "$WORKAREA/openfpga_flow/openfpga_cell_library/verilog/dpram18k.v"
+`include "$WORKAREA/openfpga_flow/openfpga_cell_library/verilog/mult_25x18.v"
+// ------ Include primitive module netlists -----
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/sub_module/inv_buf_passgate.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/sub_module/arch_encoder.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/sub_module/local_encoder.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/sub_module/mux_primitives.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/sub_module/muxes.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/sub_module/luts.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/sub_module/wires.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/sub_module/memories.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/sub_module/shift_register_banks.v"
+
+// ------ Include logic block netlists -----
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/lb/logical_tile_io_mode_physical__iopad.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/lb/logical_tile_io_mode_io_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/lb/logical_tile_clb_mode_default__fle_mode_physical__fabric_mode_default__frac_logic_mode_default__frac_lut6.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/lb/logical_tile_clb_mode_default__fle_mode_physical__fabric_mode_default__frac_logic.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/lb/logical_tile_clb_mode_default__fle_mode_physical__fabric_mode_default__ff.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/lb/logical_tile_clb_mode_default__fle_mode_physical__fabric_mode_default__adder.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/lb/logical_tile_clb_mode_default__fle_mode_physical__fabric.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/lb/logical_tile_clb_mode_default__fle.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/lb/logical_tile_clb_mode_clb_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/lb/logical_tile_mult_36_mode_mult_25x18__mult_25x18_slice_mode_default__mult_25x18.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/lb/logical_tile_mult_36_mode_mult_25x18__mult_25x18_slice.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/lb/logical_tile_mult_36_mode_mult_36_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/lb/logical_tile_memory_mode_mem_1024x18_dp__mem_1024x18_dp.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/lb/logical_tile_memory_mode_memory_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/lb/grid_io_top.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/lb/grid_io_right.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/lb/grid_io_bottom.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/lb/grid_io_left.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/lb/grid_clb.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/lb/grid_memory.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/lb/grid_mult_36.v"
+
+// ------ Include routing module netlists -----
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_0__0_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_0__1_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_0__160_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_1__0_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_1__1_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_1__160_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_4__0_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_4__1_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_4__5_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_5__0_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_5__1_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_5__2_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_5__5_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_5__160_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_6__0_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_6__1_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_6__2_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_6__5_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_14__0_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_14__1_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_14__5_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_15__0_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_15__1_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_15__5_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_76__0_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_76__1_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_76__5_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_250__0_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_250__1_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_250__2_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_250__5_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/sb_250__160_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/cbx_1__0_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/cbx_1__1_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/cbx_1__160_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/cbx_5__0_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/cbx_5__5_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/cbx_6__0_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/cbx_6__5_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/cby_0__1_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/cby_1__1_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/cby_4__2_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/cby_5__1_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/cby_5__2_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/cby_6__1_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/cby_6__2_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/cby_14__1_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/cby_15__1_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/cby_250__1_.v"
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/routing/cby_250__2_.v"
+
+// ------ Include tile module netlists -----
+
+// ------ Include fabric top-level netlists -----
+`include "$WORKAREA/openfpga_flow/tasks/basic_tests/k6n4_frac_mult/latest/k6_frac_N4_tileable_adder_chain_dpram8K_dsp36_40nm/and2/MIN_ROUTE_CHAN_WIDTH/SRC/fpga_top.v"
+

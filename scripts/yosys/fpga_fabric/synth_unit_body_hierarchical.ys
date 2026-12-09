@@ -1,0 +1,61 @@
+# =============================================================================
+# synth_unit_body.ys
+# Common synthesis pipeline for ONE fabric building-block module (a tile,
+# a switch box, or a connection box). Same pipeline shape/rationale as
+# scripts/yosys/cv32e40p_core/synth_cv32e40p_with_mem.ys steps 3-7.
+#
+# PRECONDITION (must already have happened before this file runs):
+#   1. scripts/yosys/fpga_fabric/read_fabric_blocks.ys already sourced
+#      (liberty + all 80 building-block RTL files loaded)
+#   2. `hierarchy -check -top <MODULE_NAME>` already run for the ONE
+#      specific module being synthesized this run (supplied by the driver
+#      script scripts/yosys/fpga_fabric/run_all_units.sh, since the module
+#      name changes every invocation -- Yosys .ys scripts have no variable
+#      substitution, confirmed experimentally, see conversation).
+#
+# WHAT THIS FILE DOES NOT DO: write any report or netlist file. Those need
+# a per-module filename (the whole point of this run), so those two lines
+# are appended by the driver script immediately after this file, using the
+# same TOP name it already substituted into the `hierarchy -top` line.
+# =============================================================================
+
+log ==> Elaborating selected unit
+proc
+opt_expr
+opt_clean
+check
+opt -purge
+
+log ==> Datapath / FSM / memory optimization
+fsm
+opt
+wreduce
+peepopt
+opt_clean
+alumacc
+share
+opt
+memory -nomap
+opt_clean
+memory_map
+opt -full
+techmap
+opt -fast
+
+log ==> Sequential mapping (dfflibmap)
+dfflibmap -liberty asap7_pdk/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+opt
+
+log ==> Combinational mapping (ABC, hand-verified genlib -- same as the 3 RV32I core flows)
+abc -genlib scripts/yosys/asap7_min.genlib \
+    -script scripts/yosys/abc_asap7.script \
+    -constr scripts/yosys/abc_asap7.constr
+
+log ==> Legalizing netlist
+setundef -zero
+opt_clean -purge
+hilomap -hicell TIEHIx1_ASAP7_75t_R H \
+        -locell TIELOx1_ASAP7_75t_R L
+splitnets -ports -driver
+opt_clean -purge
+check -mapped

@@ -1,0 +1,156 @@
+
+121. Printing statistics.
+
+=== DFFR ===
+
+   Number of wires:                  7
+   Number of wire bits:              7
+   Number of public wires:           5
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  4
+     DFFASRHQNx1_ASAP7_75t_R         1
+     INVx1_ASAP7_75t_R               2
+     TIEHIx1_ASAP7_75t_R             1
+
+   Chip area for module '\DFFR': 0.510300
+
+=== direct_interc ===
+
+   Number of wires:                  2
+   Number of wire bits:              2
+   Number of public wires:           2
+   Number of public wire bits:       2
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== grid_mult_36 ===
+
+   Number of wires:                 90
+   Number of wire bits:             90
+   Number of public wires:          90
+   Number of public wire bits:      90
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     logical_tile_mult_36_mode_mult_36_      1
+
+   Area for cell type \logical_tile_mult_36_mode_mult_36_ is unknown!
+
+=== logical_tile_mult_36_mode_mult_25x18__mult_25x18_slice ===
+
+   Number of wires:                 93
+   Number of wire bits:            176
+   Number of public wires:          93
+   Number of public wire bits:     176
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 87
+     direct_interc                  86
+     logical_tile_mult_36_mode_mult_25x18__mult_25x18_slice_mode_default__mult_25x18      1
+
+   Area for cell type \direct_interc is unknown!
+   Area for cell type \logical_tile_mult_36_mode_mult_25x18__mult_25x18_slice_mode_default__mult_25x18 is unknown!
+
+=== logical_tile_mult_36_mode_mult_25x18__mult_25x18_slice_mode_default__mult_25x18 ===
+
+   Number of wires:                  9
+   Number of wire bits:             94
+   Number of public wires:           9
+   Number of public wire bits:      94
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  2
+     mult_25x18                      1
+     mult_25x18_DFFR_mem             1
+
+   Area for cell type \mult_25x18 is unknown!
+   Area for cell type \mult_25x18_DFFR_mem is unknown!
+
+=== logical_tile_mult_36_mode_mult_36_ ===
+
+   Number of wires:                 93
+   Number of wire bits:            176
+   Number of public wires:          93
+   Number of public wire bits:     176
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 87
+     direct_interc                  86
+     logical_tile_mult_36_mode_mult_25x18__mult_25x18_slice      1
+
+   Area for cell type \direct_interc is unknown!
+   Area for cell type \logical_tile_mult_36_mode_mult_25x18__mult_25x18_slice is unknown!
+
+=== mult_25x18 ===
+
+   Number of wires:               3710
+   Number of wire bits:           3752
+   Number of public wires:          46
+   Number of public wire bits:      88
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3707
+     AND2x2_ASAP7_75t_R           1343
+     AOI21x1_ASAP7_75t_R            50
+     INVx1_ASAP7_75t_R             164
+     NAND2x1_ASAP7_75t_R          1109
+     NOR2x1_ASAP7_75t_R            399
+     OR2x2_ASAP7_75t_R             642
+
+   Chip area for module '\mult_25x18': 318.573000
+
+=== mult_25x18_DFFR_mem ===
+
+   Number of wires:                  8
+   Number of wire bits:              8
+   Number of public wires:           8
+   Number of public wire bits:       8
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  2
+     DFFR                            2
+
+   Area for cell type \DFFR is unknown!
+
+=== design hierarchy ===
+
+   grid_mult_36                      1
+     logical_tile_mult_36_mode_mult_36_      1
+       direct_interc                86
+       logical_tile_mult_36_mode_mult_25x18__mult_25x18_slice      1
+         direct_interc              86
+         logical_tile_mult_36_mode_mult_25x18__mult_25x18_slice_mode_default__mult_25x18      1
+           mult_25x18                1
+           mult_25x18_DFFR_mem       1
+             DFFR                    2
+
+   Number of wires:               4361
+   Number of wire bits:           4654
+   Number of public wires:         693
+   Number of public wire bits:     986
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3715
+     AND2x2_ASAP7_75t_R           1343
+     AOI21x1_ASAP7_75t_R            50
+     DFFASRHQNx1_ASAP7_75t_R         2
+     INVx1_ASAP7_75t_R             168
+     NAND2x1_ASAP7_75t_R          1109
+     NOR2x1_ASAP7_75t_R            399
+     OR2x2_ASAP7_75t_R             642
+     TIEHIx1_ASAP7_75t_R             2
+
+   Chip area for top module '\grid_mult_36': 319.593600
+

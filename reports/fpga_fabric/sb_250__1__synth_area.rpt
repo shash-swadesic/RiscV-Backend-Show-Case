@@ -1,0 +1,20 @@
+
+122. Printing statistics.
+
+=== sb_250__1_ ===
+
+   Number of wires:                963
+   Number of wire bits:           1359
+   Number of public wires:         350
+   Number of public wire bits:     746
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                969
+     DFFASRHQNx1_ASAP7_75t_R       306
+     INVx1_ASAP7_75t_R             307
+     TIEHIx1_ASAP7_75t_R           306
+     TIELOx1_ASAP7_75t_R            50
+
+   Chip area for module '\sb_250__1_': 144.998100
+
